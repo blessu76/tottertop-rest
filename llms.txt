@@ -1,16 +1,16 @@
 # Tottertop
 
-> Tottertop is a one-tap physics stacking game for phones, now in development. A swaying crane drops blocks onto a wobbling tower; stack it as high as you can. One round takes about a minute.
+> Tottertop is a one-tap physics stacking game for iPhone. A swaying crane drops blocks onto a wobbling tower; stack it as high as you can. One round takes about a minute.
 
-Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is in development and has NOT been released: no store page, release date or final price exists yet. This site is the game's home page.
+Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT NOW on the App Store for iPhone: https://apps.apple.com/app/id6833187967. The game is completely free, with no ads and no purchases. This site is the game's home page.
 
 ## Key facts
 
 - Simple physics stacking game, single player.
 - One tap to play; a round lasts about one minute.
 - Completely free, with no ads and no purchases to remove them.
-- Launching on iPhone first, in 12 languages.
-- Coming to the App Store. Android later.
+- Out now on the App Store for iPhone, in 12 languages.
+- Out now on the App Store. Free, with no ads and no purchases.
 
 ## Pages
 

@@ -40,8 +40,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "vendor"))
 from ipe_web_kit import journal as kit_journal, languages, langswitch, redirects  # noqa: E402  (pinned by vendor/ipe_web_kit.lock)
 GAMES_FILE = "games.json"
-GAME_KEYS = ("id", "foundry", "name", "name_ko", "domain", "genre", "platforms", "operator", "email", "effective", "pages_updated",
-             "theme_color", "asset_version", "langs", "main_langs")
+GAME_KEYS = ("id", "foundry", "name", "name_ko", "domain", "genre", "platforms", "app_store_id", "operator", "email", "effective",
+             "pages_updated", "theme_color", "asset_version", "langs", "main_langs")
 
 
 def load_game(root):
@@ -57,6 +57,11 @@ GAME = load_game(ROOT)
 NAME = GAME["name"]
 DOMAIN = GAME["domain"]
 SITE = "https://" + DOMAIN
+APP_STORE_ID = GAME["app_store_id"]  # public App Store numeric ID — the one place the store link comes from
+# App Store link, one per storefront. The Korean page uses the /kr/ storefront page; every other language uses the
+# country-less .../app/id... link (owner-verified HTTP 200 — its storefront resolution is left to Apple).
+APP_STORE_URL = {"ko": "https://apps.apple.com/kr/app/id%s" % APP_STORE_ID,
+                 "default": "https://apps.apple.com/app/id%s" % APP_STORE_ID}
 ASSET_V = GAME["asset_version"]  # bump (games.json) when assets/site.css or site.js change — cache busting ?v=
 KST = dt.timezone(dt.timedelta(hours=9))
 PAGES_UPDATED = GAME["pages_updated"]  # sitemap lastmod of the pages — bump by hand (games.json) when their text changes
@@ -96,6 +101,7 @@ KEYS = (
     "nav_home nav_privacy nav_terms nav_contact nav_journal skip theme_dark theme_light lang_label status_badge "
     "ai_note ai_orig crumb_home footer_line home_title home_desc hero_h1 hero_lead hero_note "
     "card1_h card1_p card2_h card2_p card3_h card3_p facts_h fact1 fact2 fact3 fact4 fact5 contact_cta not_found "
+    "store_cta release_h release_p "
     "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en"
 ).split()
 # never in public text: local paths, internal tools, secrets
@@ -479,7 +485,8 @@ def game_ld(lang, ctx):
     return {"@type": "VideoGame", "@id": SITE + "/#game", "name": NAME, "url": url(path_home(lang)),
             "description": ctx.t(lang, "home_desc"), "inLanguage": lang, "genre": [GAME["genre"]],
             "applicationCategory": "GameApplication", "gamePlatform": GAME["platforms"], "playMode": "SinglePlayer",
-            "image": SITE + OG_IMAGE, "creator": ORG, "publisher": {"@id": ORG_ID}}
+            "image": SITE + OG_IMAGE, "creator": ORG, "publisher": {"@id": ORG_ID},
+            "installUrl": APP_STORE_URL.get(lang, APP_STORE_URL["default"])}
 
 
 # ---------------------------------------------------------------- page builders
@@ -487,13 +494,19 @@ def build_home(ctx, lang):
     t = lambda k: ctx.t(lang, k)  # noqa: E731
     cards = "".join('<article class="card feat"><h3>%s</h3><p>%s</p></article>' % (esc(t("card%d_h" % i)), esc(t("card%d_p" % i))) for i in (1, 2, 3))
     facts = "".join("<li>%s</li>" % esc(t("fact%d" % i)) for i in range(1, 6))
-    body = ('<section class="hero"><div class="hero-text"><p class="badge">%s</p><h1>%s</h1><p class="lead">%s</p>'
-            '<p class="actions"><a class="btn" href="%s">%s</a></p><p class="note">%s</p></div>'
+    store_url = esc(APP_STORE_URL.get(lang, APP_STORE_URL["default"]))
+    body = ('<section class="hero"><div class="hero-text"><p class="badge"><a href="#app-store">%s</a></p><h1>%s</h1><p class="lead">%s</p>'
+            '<p class="actions"><a class="btn store" href="%s" rel="noopener" data-store="ios" data-storefront="%s">%s</a>'
+            '<a class="btn ghost" href="%s">%s</a></p><p class="note">%s</p></div>'
             '<img class="hero-art" src="/assets/hero.svg" alt="" width="640" height="720" fetchpriority="high"></section>'
+            '<section class="section release" id="app-store"><div class="sec-head"><h2>%s</h2></div><p class="lead">%s</p>'
+            '<p class="actions"><a class="btn store" href="%s" rel="noopener" data-store="ios" data-storefront="%s">%s</a></p></section>'
             '<section class="section"><div class="grid three">%s</div></section>'
             '<section class="section facts"><h2>%s</h2><ul>%s</ul></section>') % (
-        esc(t("status_badge")), esc(t("hero_h1")), esc(t("hero_lead")), esc(path_page(lang, "contact")), esc(t("contact_cta")),
-        esc(t("hero_note")), cards, esc(t("facts_h")), facts)
+        esc(t("status_badge")), esc(t("hero_h1")), esc(t("hero_lead")), store_url, esc(lang),
+        esc(t("store_cta")), esc(path_page(lang, "contact")), esc(t("contact_cta")),
+        esc(t("hero_note")), esc(t("release_h")), esc(t("release_p")), store_url, esc(lang), esc(t("store_cta")),
+        cards, esc(t("facts_h")), facts)
     posts = ctx.posts_in(lang)
     if posts:
         jcards = "".join(post_card(lang, p, t("journal_more")) for p in posts[:HOME_JOURNAL_CARDS])
@@ -670,8 +683,9 @@ def build_robots():
 def build_llms(ctx):
     en = ctx.i18n["en"]
     rows = ["# %s" % NAME, "", "> %s" % en["home_desc"], "",
-            "%s is a single-player mobile game by ipe() (https://ipe.rest/). It is in development and has NOT been released: "
-            "no store page, release date or final price exists yet. This site is the game's home page." % NAME, "",
+            "%s is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT NOW on the App Store for iPhone: "
+            "%s. The game is completely free, with no ads and no purchases. This site is the game's home page." % (
+                NAME, APP_STORE_URL["default"]), "",
             "## Key facts", ""]
     rows += ["- %s" % en["fact%d" % i] for i in range(1, 6)]
     rows += ["", "## Pages", "", "- [Home](%s/): %s" % (SITE, en["hero_lead"])]

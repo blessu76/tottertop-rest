@@ -8,12 +8,13 @@
   "domain": "tottertop.ipe.rest",
   "genre": "Puzzle",
   "platforms": ["iOS"],
+  "app_store_id": "6833187967",
   "operator": "Davy Kim (ipe Studio)",
   "email": "ipe.haven@gmail.com",
   "effective": "2026-11-08",
-  "pages_updated": "2026-11-26",
+  "pages_updated": "2026-12-07",
   "theme_color": "#C97B1A",
-  "asset_version": "20261126a",
+  "asset_version": "20261207a",
   "langs": ["en", "ko", "ja", "zh-Hant", "es", "pt-BR", "fr", "de", "id", "th", "vi", "tr"],
   "main_langs": ["en", "ko"]
 }
