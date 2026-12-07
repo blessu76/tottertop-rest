@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [One tap, one hand](https://tottertop.ipe.rest/journal/2026-12-07-one-tap-one-hand/): How a portrait screen and a single tap let your eyes do most of the work in Tottertop.
 - [Tips read aloud, and motion you can turn down](https://tottertop.ipe.rest/journal/2026-11-29-tips-read-aloud-and-motion/): Tottertop's first-round tips are read aloud by screen readers and never stop the game. With reduced motion on, the tips change without animation, and you can show them again.
 - [The next block, one step ahead](https://tottertop.ipe.rest/journal/2026-11-28-the-next-block-one-step-ahead/): Tottertop shows the next block before the current one lands. How to use that one step of warning, and the lean tip from the first round.
 - [One tap per block: how Tottertop is played](https://tottertop.ipe.rest/journal/2026-11-27-one-tap-per-block/): Each block in Tottertop is dropped with a single tap. What the tap decides, what it leaves to the physics, and what we have not checked yet.

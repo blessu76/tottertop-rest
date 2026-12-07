@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ja/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop の開発ノート — ゲームの内容と、作る理由。</description>
 <language>ja</language>
-<lastBuildDate>Sun, 29 Nov 2026 15:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 12:37:00 +0900</lastBuildDate>
+<item><title>タップ一回、片手で</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-07-one-tap-one-hand/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-07-one-tap-one-hand/</guid><pubDate>Mon, 07 Dec 2026 12:37:00 +0900</pubDate><description>親指は画面に触れやすい位置へ。つり下がったブロックが塔の上を行き来する軌道を見てみましょう。</description></item>
 <item><title>声に出して読まれるヒント、減らせる動き</title><link>https://tottertop.ipe.rest/ja/journal/2026-11-29-tips-read-aloud-and-motion/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-11-29-tips-read-aloud-and-motion/</guid><pubDate>Sun, 29 Nov 2026 15:00:00 +0900</pubDate><description>短いヒントが3つ。スクリーンリーダーによる読み上げと、動きを減らす設定。</description></item>
 <item><title>次のブロックを一歩先に</title><link>https://tottertop.ipe.rest/ja/journal/2026-11-28-the-next-block-one-step-ahead/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-11-28-the-next-block-one-step-ahead/</guid><pubDate>Sat, 28 Nov 2026 16:15:00 +0900</pubDate><description>次のブロックはプレビューで見えます。一個先を考えると、傾きのヒントが置く場所を示してくれます。</description></item>
 <item><title>ブロック1個にタップ1回：Tottertopの遊び方</title><link>https://tottertop.ipe.rest/ja/journal/2026-11-27-one-tap-per-block/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-11-27-one-tap-per-block/</guid><pubDate>Fri, 27 Nov 2026 17:15:00 +0900</pubDate><description>タップ1回で、ブロックを放す瞬間が決まります。どこに落ちるかは、塔と揺れが決めます。</description></item>
