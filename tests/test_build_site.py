@@ -4,6 +4,7 @@ import shutil
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urljoin
 
 from helpers import REPO
 import build_site as bs
@@ -298,35 +299,17 @@ class AppStoreReleaseTests(unittest.TestCase):
         cls.ctx = bs.make_ctx(REPO, require_all=True)[0]
         cls.files = bs.build_all(cls.ctx)
 
-    def _hero_actions(self, rel):
-        m = re.search(r'<section class="hero">.*?<p class="actions">.*?</p>', self.files[rel], re.S)
-        self.assertIsNotNone(m, "%s: no hero actions block" % rel)
-        return m.group(0)
-
-    def _release_section(self, rel):
-        m = re.search(r'<section class="section release" id="app-store">.*?</section>', self.files[rel], re.S)
-        self.assertIsNotNone(m, "%s: no release section (#app-store)" % rel)
-        return m.group(0)
-
-    def test_every_home_links_to_the_app_store(self):
+    def test_every_home_has_one_shareable_store_action(self):
         for l in self.ctx.langs:
             rel = bs.path_home(l).lstrip("/") + "index.html"
             with self.subTest(lang=l):
-                hero = self._hero_actions(rel)
-                self.assertIn('class="btn store"', hero, "%s: no App Store CTA in the hero" % l)
-                self.assertIn('apps.apple.com', hero)
-                self.assertIn('id%s' % bs.APP_STORE_ID, hero)
-
-    def test_release_section_is_shareable_and_has_the_store_button(self):
-        # a dedicated home section with a stable #app-store anchor (the shareable URL) + the store button
-        for l in self.ctx.langs:
-            rel = bs.path_home(l).lstrip("/") + "index.html"
-            sec = self._release_section(rel)
-            with self.subTest(lang=l):
-                self.assertEqual(self.files[rel].count('id="app-store"'), 1)
-                self.assertIn('apps.apple.com', sec)
-                self.assertIn('id%s' % bs.APP_STORE_ID, sec)
-                self.assertIn(bs.esc(self.ctx.t(l, "release_h")), self.files[rel])
+                page = self.files[rel]
+                self.assertEqual(page.count('id="app-store"'), 1)
+                section = re.search(r'<section[^>]*id="app-store"[^>]*>.*?</section>', page, re.S)
+                self.assertIsNotNone(section)
+                store = re.findall(r'<a class="btn store" href="([^"]+)"', page)
+                self.assertEqual(store, [bs.APP_STORE_URL.get(l, bs.APP_STORE_URL["default"])])
+                self.assertIn('href="%s"' % store[0], section.group(0))
 
     def test_store_button_is_text_only(self):
         # &#63743; (the Apple glyph) can render as a box on non-Apple fonts; the CTA must be plain text
@@ -345,17 +328,14 @@ class AppStoreReleaseTests(unittest.TestCase):
             with self.subTest(lang=l):
                 self.assertIn('href="https://apps.apple.com/app/id%s"' % bs.APP_STORE_ID, self.files[bs.path_home(l).lstrip("/") + "index.html"])
 
-    def test_home_badge_and_note_announce_the_release(self):
-        # the first thing a visitor reads must say the game is out, and the old "coming soon / Android later" wording is gone
+    def test_home_announces_iphone_availability(self):
         for l in self.ctx.langs:
             rel = bs.path_home(l).lstrip("/") + "index.html"
             page = self.files[rel]
             with self.subTest(lang=l):
-                self.assertIn(bs.esc(self.ctx.t(l, "status_badge")), page)
                 self.assertIn(bs.esc(self.ctx.t(l, "store_cta")), page)
-                self.assertNotIn("Coming soon", page)  # en only, but nothing should ship the old badge
-                # the badge links down to the shareable release section on the same page
-                self.assertIn('<p class="badge"><a href="#app-store">', page)
+                self.assertIn(bs.esc(self.ctx.t(l, "hero_note")), page)
+                self.assertNotIn("Coming soon", page)
 
     def test_no_android_claims_on_the_home_page(self):
         for l in self.ctx.langs:
@@ -373,6 +353,30 @@ class AppStoreReleaseTests(unittest.TestCase):
                     if node.get("@type") == "VideoGame":
                         self.assertIn("installUrl", node, f)
                         self.assertIn(bs.APP_STORE_ID, node["installUrl"])
+
+
+class HomeThemeTests(unittest.TestCase):
+    def test_both_themes_share_a_localized_home(self):
+        ctx = bs.make_ctx(REPO, require_all=True)[0]
+        for lang in ctx.langs:
+            with self.subTest(lang=lang):
+                path, page = bs.build_home(ctx, lang)
+                self.assertIn("<title>%s</title>" % bs.esc(ctx.t(lang, "home_title")), page)
+                self.assertIn('<meta name="description" content="%s">' % bs.esc(ctx.t(lang, "home_desc")), page)
+                self.assertEqual(page.count('role="switch"'), 1)
+                self.assertIn('aria-label="%s"' % bs.esc(ctx.t(lang, "theme_night_switch")), page)
+                self.assertIn('href="#play"', page)
+                for post in ctx.posts_in(lang)[:bs.HOME_JOURNAL_CARDS]:
+                    self.assertIn('href="%s"' % bs.path_post(lang, post["slug"]), page)
+                sources = re.findall(r'<img src="([^"]*assets/home/[^"]+)"', page)
+                self.assertCountEqual(
+                    [urljoin(path, src) for src in sources],
+                    ["/assets/home/app-icon.webp", "/assets/home/block-tower.webp"]
+                    + [f"/assets/home/{lang}/{name}.webp" for name in ("play", "night", "calendar")],
+                )
+                for src in sources:
+                    self.assertFalse(src.startswith("/"))
+                    self.assertTrue((REPO / urljoin(path, src).lstrip("/")).is_file(), src)
 
     def test_games_json_is_the_one_source_for_the_store_id(self):
         g = json.loads((REPO / "games.json").read_text(encoding="utf-8"))

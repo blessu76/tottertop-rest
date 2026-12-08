@@ -98,10 +98,10 @@ if list(GAME["langs"]) != list(languages.SUPPORTED):
     raise SystemExit("games.json langs must equal the kit's common languages in order: %s" % " ".join(languages.SUPPORTED))
 MAIN_LANGS = tuple(GAME["main_langs"])
 KEYS = (
-    "nav_home nav_privacy nav_terms nav_contact nav_journal skip theme_dark theme_light lang_label status_badge "
-    "ai_note ai_orig crumb_home footer_line home_title home_desc hero_h1 hero_lead hero_note "
-    "card1_h card1_p card2_h card2_p card3_h card3_p facts_h fact1 fact2 fact3 fact4 fact5 contact_cta not_found "
-    "store_cta release_h release_p "
+    "nav_home nav_privacy nav_terms nav_contact nav_journal skip lang_label status_badge "
+    "ai_note ai_orig crumb_home footer_line home_title home_desc hero_h1 hero_h1_end hero_lead hero_summary hero_note "
+    "theme_day_name theme_night_name theme_night_switch nav_play play_h play_p play_caption "
+    "daily_h daily_p free_h free_p night_alt play_alt calendar_alt not_found store_cta fact1 fact2 fact3 fact4 fact5 "
     "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en"
 ).split()
 # never in public text: local paths, internal tools, secrets
@@ -385,8 +385,26 @@ def load_journal(root):
 
 
 def theme_script():
-    return ("<script>try{var t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')"
-            "document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>")
+    # Restore before first paint, and again when a page returns from the back-forward cache.
+    script = """<script>(function () {
+  function restore() {
+    for (var i = 0; i < 2; i++) {
+      try {
+        var storage = i ? window.localStorage : window.sessionStorage;
+        var theme = storage.getItem('site-theme');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+          return;
+        }
+      } catch (error) {}
+    }
+  }
+  restore();
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) restore();
+  });
+})();</script>"""
+    return " ".join(line.strip() for line in script.splitlines())
 
 
 class Ctx:
@@ -446,24 +464,33 @@ def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website",
     journal_label = t("nav_journal")
     navlinks = [(path_home(lang), t("nav_home"), "home", "")] + [(path_page(lang, s), t("nav_" + s), s, "") for s in NAV_SLUGS]
     navlinks.append((path_journal(jl), journal_label, "journal", ""))
+    home = nav == "home"
+    if home:
+        navlinks[0] = ("#play", t("nav_play"), "play", "")
+    brand_name = GAME["name_ko"] if home and lang == "ko" else NAME
+    brand_img = ("assets/home/app-icon.webp" if lang == "en" else "../assets/home/app-icon.webp") if home else "/assets/logo.svg"
     nav_html = "".join('<a href="%s"%s%s>%s</a>' % (esc(h), extra, ' aria-current="page"' if nav == k else "", esc(label)) for h, label, k, extra in navlinks)
     header = ('<header class="site-header"><div class="wrap bar"><a class="brand" href="%s" aria-label="%s">'
-              '<img src="/assets/logo.svg" alt="" width="28" height="28"><span>%s</span></a>'
+              '<img src="%s" alt="" width="28" height="28"><span>%s</span></a>'
               '<nav class="nav" aria-label="main">%s</nav><div class="tools">'
-              '<a class="ipe-link" href="https://ipe.rest/">ipe.rest<span aria-hidden="true"> ↗</span></a>'
-              '%s'
-              '<button class="theme" type="button" aria-label="%s" data-dark="%s" data-light="%s"><span aria-hidden="true">◐</span></button>'
-              '</div></div></header>') % (esc(path_home(lang)), esc(NAME), esc(NAME), nav_html,
-                                         switch, esc(t("theme_dark")), esc(t("theme_dark")), esc(t("theme_light")))
+              '%s%s'
+              '<button class="theme" type="button" role="switch" aria-checked="false" aria-label="%s" hidden>'
+              '<span class="theme-day" aria-hidden="true"><span class="theme-icon">☀</span> <span id="site-theme-day">%s</span></span>'
+              '<span class="theme-night" aria-hidden="true"><span class="theme-icon">☾</span> <span id="site-theme-night">%s</span></span>'
+              '</button></div></div></header>') % (
+                  esc(path_home(lang)), esc(brand_name), esc(brand_img), esc(brand_name), nav_html,
+                  '' if home else '<a class="ipe-link" href="https://ipe.rest/">ipe.rest<span aria-hidden="true"> ↗</span></a>',
+                  switch, esc(t("theme_night_switch")), esc(t("theme_day_name")), esc(t("theme_night_name")))
     foot_links = " · ".join(['<a href="%s">%s</a>' % (esc(path_page(lang, s)), esc(t("nav_" + s))) for s in PAGE_SLUGS] +
                             ['<a href="%s">%s</a>' % (esc(path_journal(jl)), esc(journal_label))])
     footer = ('<footer class="site-footer"><div class="wrap"><p class="foot-tag">%s <a href="https://ipe.rest/">ipe.rest</a></p>'
               '<p class="foot-links">%s</p><p class="foot-small">© 2026 ipe() · %s</p></div></footer>') % (
         esc(t("footer_line")), foot_links, esc(t("status_badge")))
-    return ('<!doctype html>\n<!-- %s -->\n<html lang="%s" dir="%s" data-ads="off"><head>%s</head><body>'
-            '<a class="skip" href="#main">%s</a>%s<main id="main" class="wrap">%s</main>%s'
+    return ('<!doctype html>\n<!-- %s -->\n<html lang="%s" dir="%s" data-ads="off"><head>%s</head><body%s>'
+            '<a class="skip" href="#main">%s</a>%s<main id="main"%s>%s</main>%s'
             '<script src="/assets/site.js?v=%s" defer></script>%s</body></html>\n') % (
-        GEN_MARK, lang, direction, "\n".join(head), esc(t("skip")), header, body, footer, ASSET_V,
+        GEN_MARK, lang, direction, "\n".join(head), ' class="landing"' if home else '', esc(t("skip")), header,
+        '' if home else ' class="wrap"', body, footer, ASSET_V,
         langswitch.script({"js": LANG_JS}, redirect=True) if detect else "")
 
 
@@ -491,32 +518,46 @@ def game_ld(lang, ctx):
 
 # ---------------------------------------------------------------- page builders
 def build_home(ctx, lang):
-    t = lambda k: ctx.t(lang, k)  # noqa: E731
-    cards = "".join('<article class="card feat"><h3>%s</h3><p>%s</p></article>' % (esc(t("card%d_h" % i)), esc(t("card%d_p" % i))) for i in (1, 2, 3))
-    facts = "".join("<li>%s</li>" % esc(t("fact%d" % i)) for i in range(1, 6))
+    t = lambda k: esc(ctx.t(lang, k))  # noqa: E731
+    art = "assets/home" if lang == "en" else "../assets/home"
+    shots = f"{art}/{lang}"
     store_url = esc(APP_STORE_URL.get(lang, APP_STORE_URL["default"]))
-    body = ('<section class="hero"><div class="hero-text"><p class="badge"><a href="#app-store">%s</a></p><h1>%s</h1><p class="lead">%s</p>'
-            '<p class="actions"><a class="btn store" href="%s" rel="noopener" data-store="ios" data-storefront="%s">%s</a>'
-            '<a class="btn ghost" href="%s">%s</a></p><p class="note">%s</p></div>'
-            '<img class="hero-art" src="/assets/hero.svg" alt="" width="640" height="720" fetchpriority="high"></section>'
-            '<section class="section release" id="app-store"><div class="sec-head"><h2>%s</h2></div><p class="lead">%s</p>'
-            '<p class="actions"><a class="btn store" href="%s" rel="noopener" data-store="ios" data-storefront="%s">%s</a></p></section>'
-            '<section class="section"><div class="grid three">%s</div></section>'
-            '<section class="section facts"><h2>%s</h2><ul>%s</ul></section>') % (
-        esc(t("status_badge")), esc(t("hero_h1")), esc(t("hero_lead")), store_url, esc(lang),
-        esc(t("store_cta")), esc(path_page(lang, "contact")), esc(t("contact_cta")),
-        esc(t("hero_note")), esc(t("release_h")), esc(t("release_p")), store_url, esc(lang), esc(t("store_cta")),
-        cards, esc(t("facts_h")), facts)
+    body = (
+        f'<section class="landing-hero" id="app-store" aria-labelledby="hero-title">'
+        f'<div class="wrap landing-hero-copy"><h1 id="hero-title">{t("hero_h1")} <span>{t("hero_h1_end")}</span></h1>'
+        f'<p>{t("hero_summary")}</p>'
+        f'<a class="btn store" href="{store_url}" rel="noopener" data-store="ios" data-storefront="{lang}">'
+        f'{t("store_cta")} <span aria-hidden="true">↗</span></a><p class="landing-note">{t("hero_note")}</p></div>'
+        f'<div class="landing-day-stage" aria-hidden="true"><span class="landing-cloud"></span><span class="landing-cloud"></span>'
+        f'<img src="{art}/block-tower.webp" alt="" width="800" height="1000" loading="lazy"></div>'
+        f'<div class="landing-night-stage"><span class="landing-stars" aria-hidden="true">✦ <span>✧</span></span>'
+        f'<div class="landing-phone"><img src="{shots}/night.webp" alt="{t("night_alt")}" width="520" height="1130" loading="lazy"></div></div>'
+        '</section>'
+        f'<section class="landing-play" id="play" aria-labelledby="play-title"><div class="wrap landing-play-layout">'
+        f'<div class="landing-play-copy"><h2 id="play-title">{t("play_h")}</h2><p>{t("play_p")}</p>'
+        f'<dl><div><dt>{t("daily_h")}</dt><dd>{t("daily_p")}</dd></div>'
+        f'<div><dt>{t("free_h")}</dt><dd>{t("free_p")}</dd></div></dl></div>'
+        f'<figure class="landing-play-scene"><div class="landing-play-art">'
+        f'<div class="landing-phone landing-phone-record"><img src="{shots}/calendar.webp" alt="{t("calendar_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'<div class="landing-phone landing-phone-play"><img src="{shots}/play.webp" alt="{t("play_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'</div><figcaption>{t("play_caption")}</figcaption></figure></div></section>')
     posts = ctx.posts_in(lang)
     if posts:
-        jcards = "".join(post_card(lang, p, t("journal_more")) for p in posts[:HOME_JOURNAL_CARDS])
-        body += ('<section class="section"><div class="sec-head"><h2>%s</h2>'
-                 '<a class="more" href="%s">%s <span aria-hidden="true">→</span></a></div>'
-                 '<p class="lead">%s</p><div class="grid">%s</div></section>') % (
-            esc(t("journal_h")), esc(path_journal(lang)), esc(t("journal_all")), esc(t("journal_lead")), jcards)
+        entries = []
+        for post in posts[:HOME_JOURNAL_CARDS]:
+            title = esc(post["langs"][lang]["title"])
+            date = esc(post["published"][:10])
+            href = esc(path_post(lang, post["slug"]))
+            entries.append(f'<li><a href="{href}"><time datetime="{date}">{date}</time>'
+                           f'<span>{title}</span><span aria-hidden="true">↗</span></a></li>')
+        body += (f'<section class="landing-journal" id="journal" aria-labelledby="journal-title">'
+                 f'<div class="wrap landing-journal-layout"><div><h2 id="journal-title">{t("journal_h")}</h2>'
+                 f'<p>{t("journal_lead")}</p><a href="{esc(path_journal(lang))}">{t("journal_all")} '
+                 '<span aria-hidden="true">↗</span></a></div>'
+                 f'<ul>{"".join(entries)}</ul></div></section>')
     alt = {l: path_home(l) for l in ctx.langs}
     graph = [ORG, website_ld(lang), game_ld(lang, ctx)]
-    return path_home(lang), render(ctx, lang, path=path_home(lang), title=t("home_title"), desc=t("home_desc"), body=body,
+    return path_home(lang), render(ctx, lang, path=path_home(lang), title=ctx.t(lang, "home_title"), desc=ctx.t(lang, "home_desc"), body=body,
                                    graph=graph, alt=alt, nav="home", detect=(lang == "en"))  # language detection redirects from the root home page only
 
 
@@ -543,14 +584,6 @@ def build_page(ctx, lang, slug):
 def time_tag(published):
     """<time> of a post: ISO with +09:00 for machines, 'YYYY-MM-DD HH:MM KST' as the static text (no JS)"""
     return '<time datetime="%s" dir="ltr">%s %s KST</time>' % (esc(published), esc(published[:10]), esc(published[11:16]))
-
-
-def post_card(lang, p, read_more):
-    v = p["langs"][lang]  # callers pass only posts from ctx.posts_in(lang)
-    return ('<article class="card post-card"><div class="body"><p class="meta">%s</p><h3><a href="%s">%s</a></h3>'
-            '<p>%s</p><p><a class="more" href="%s">%s <span aria-hidden="true">→</span></a></p></div></article>') % (
-        time_tag(p["published"]), esc(path_post(lang, p["slug"])), esc(v["title"]), esc(v["excerpt"]),
-        esc(path_post(lang, p["slug"])), esc(read_more))
 
 
 def build_journal_list(ctx, lang):
