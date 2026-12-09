@@ -59,6 +59,18 @@ class SiteTests(unittest.TestCase):
                     if lang not in bs.MAIN_LANGS:
                         self.assertRegex(text.split("---")[1], r"(?m)^translation_of: (en|ko)$")
 
+    def test_contact_pages_do_not_claim_no_store_page(self):
+        # The App Store page is public (2026-12-07) and every footer says "Out now on the App Store",
+        # so no contact page may say there is no store page yet — the stale line must not come back.
+        for lang in bs.LANGS:
+            with self.subTest(lang=lang):
+                text = (REPO / "content/pages" / lang / "contact.md").read_text(encoding="utf-8")
+                for stale in ("no store page", "store page yet", "스토어 페이지", "ストアページ",
+                              "Store-Seite", "página en la tienda", "page sur les stores",
+                              "halaman toko", "página nas lojas", "หน้าร้านค้า",
+                              "mağaza sayfası", "trang trên cửa hàng", "商店頁面"):
+                    self.assertNotIn(stale, text)
+
     def test_sitemap_is_consistent(self):
         errs, urls = cs.check(REPO)
         self.assertEqual(errs, [])

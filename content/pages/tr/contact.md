@@ -7,4 +7,4 @@ Bize **{{EMAIL}}** adresinden yazın. {{GAME}}, {{OPERATOR}} tarafından yapılm
 
 - Sorular, hata bildirimleri ve geri bildirimler memnuniyetle karşılanır. Her mesajı okuyoruz ancak yanıt süresi sözü veremiyoruz.
 - Gizlilikle ilgili talepler için konu satırına "privacy" yazın.
-- Henüz bir mağaza sayfası olmadığı için destek portalı da yok.
+- {{GAME}} artık App Store'da; aynı sayfadan değerlendirme yapabilir veya bir sorunu bildirebilirsiniz.

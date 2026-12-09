@@ -7,4 +7,4 @@ description: Comment joindre l'équipe de Tottertop.
 
 - Questions, signalements de bugs et retours sont les bienvenus. Nous lisons chaque message mais ne pouvons pas promettre de délai de réponse.
 - Pour les demandes relatives à la vie privée, indiquez « privacy » dans l'objet.
-- Il n'y a pas encore de page sur les stores, donc pas de portail d'assistance.
+- {{GAME}} est désormais disponible sur l'App Store, où vous pouvez aussi laisser un avis ou signaler un problème.

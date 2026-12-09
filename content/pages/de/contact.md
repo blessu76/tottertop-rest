@@ -7,4 +7,4 @@ Schreibe uns an **{{EMAIL}}**. {{GAME}} wird von {{OPERATOR}} entwickelt.
 
 - Fragen, Fehlermeldungen und Feedback sind willkommen. Wir lesen jede Nachricht, können aber keine Antwortzeit versprechen.
 - Für Datenschutzanfragen schreibe „privacy" in die Betreffzeile.
-- Es gibt noch keine Store-Seite, daher auch kein Support-Portal.
+- {{GAME}} ist jetzt im App Store erhältlich; dort kannst du auch eine Bewertung abgeben oder ein Problem melden.

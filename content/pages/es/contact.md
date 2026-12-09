@@ -7,4 +7,4 @@ Escríbenos a **{{EMAIL}}**. {{GAME}} está hecho por {{OPERATOR}}.
 
 - Las preguntas, los informes de errores y los comentarios son bienvenidos. Leemos todos los mensajes, pero no podemos prometer un plazo de respuesta.
 - Para solicitudes de privacidad, escribe "privacy" en el asunto.
-- Todavía no hay página en la tienda, por lo que no existe un portal de soporte.
+- {{GAME}} ya está disponible en el App Store, donde también puedes dejar una reseña o informar de un problema.
