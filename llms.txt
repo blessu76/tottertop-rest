@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [Colour and contrast, by day and by night](https://tottertop.ipe.rest/journal/2026-12-09-color-and-contrast/): Compare Tottertop’s Day and Night themes, then try an unlocked block palette to see which outlines stand out for you.
 - [A balance you can watch](https://tottertop.ipe.rest/journal/2026-12-08-balance-you-can-see/): Watch which way a Tottertop tower leans after a landing and use that clue to check your next drop.
 - [One tap, one hand](https://tottertop.ipe.rest/journal/2026-12-07-one-tap-one-hand/): How a portrait screen and a single tap let your eyes do most of the work in Tottertop.
 - [Tips read aloud, and motion you can turn down](https://tottertop.ipe.rest/journal/2026-11-29-tips-read-aloud-and-motion/): Tottertop's first-round tips are read aloud by screen readers and never stop the game. With reduced motion on, the tips change without animation, and you can show them again.

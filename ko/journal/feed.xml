@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ko/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>기우뚱탑(Tottertop) 개발 노트 — 게임이 무엇인지, 왜 만드는지.</description>
 <language>ko</language>
-<lastBuildDate>Tue, 08 Dec 2026 14:38:00 +0900</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 17:09:00 +0900</lastBuildDate>
+<item><title>낮과 밤 화면에서 보는 색과 대비</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-09-color-and-contrast/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-09-color-and-contrast/</guid><pubDate>Wed, 09 Dec 2026 17:09:00 +0900</pubDate><description>같은 블록의 테두리를 낮과 밤 하늘에서 살펴보고, 한눈에 구분하기 쉬운 색 묶음도 찾아보세요.</description></item>
 <item><title>눈으로 보는 균형</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-08-balance-you-can-see/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-08-balance-you-can-see/</guid><pubDate>Tue, 08 Dec 2026 14:38:00 +0900</pubDate><description>빗나간 블록과 무너진 탑은 서로 다른 단서를 남깁니다. 마지막 착지를 보고 다음 판에 바꿀 곳을 찾아보세요.</description></item>
 <item><title>탭 한 번, 한 손으로</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-07-one-tap-one-hand/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-07-one-tap-one-hand/</guid><pubDate>Mon, 07 Dec 2026 12:37:00 +0900</pubDate><description>엄지는 닿기 편한 자리에 두고, 매달린 블록이 탑 위를 오가는 길을 따라가 보세요.</description></item>
 <item><title>소리 내어 읽는 안내, 줄일 수 있는 움직임</title><link>https://tottertop.ipe.rest/ko/journal/2026-11-29-tips-read-aloud-and-motion/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-11-29-tips-read-aloud-and-motion/</guid><pubDate>Sun, 29 Nov 2026 15:00:00 +0900</pubDate><description>짧은 안내 세 개, 스크린 리더가 읽어 주는 내용, 그리고 기기의 동작 줄이기 설정.</description></item>
