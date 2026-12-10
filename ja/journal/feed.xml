@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ja/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop の開発ノート — ゲームの内容と、作る理由。</description>
 <language>ja</language>
-<lastBuildDate>Wed, 09 Dec 2026 17:09:00 +0900</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 15:10:00 +0900</lastBuildDate>
+<item><title>一日一分、最近4週間をひと目で</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-10-minutes-and-streaks/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-10-minutes-and-streaks/</guid><pubDate>Thu, 10 Dec 2026 15:10:00 +0900</pubDate><description>続けて遊んだ日数は連続記録に、遊んだ日ごとの最高到達階はカレンダーに表示されます。</description></item>
 <item><title>昼と夜の画面で見比べる色とコントラスト</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-09-color-and-contrast/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-09-color-and-contrast/</guid><pubDate>Wed, 09 Dec 2026 17:09:00 +0900</pubDate><description>同じブロックの輪郭を昼と夜の空で見比べてから、ひと目で見分けやすい色も探してみましょう。</description></item>
 <item><title>目で見るバランス</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-08-balance-you-can-see/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-08-balance-you-can-see/</guid><pubDate>Tue, 08 Dec 2026 14:38:00 +0900</pubDate><description>ブロックを外したときと、載ったあとに塔が崩れたときでは、着地から読み取れることが違います。</description></item>
 <item><title>タップ一回、片手で</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-07-one-tap-one-hand/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-07-one-tap-one-hand/</guid><pubDate>Mon, 07 Dec 2026 12:37:00 +0900</pubDate><description>親指は画面に触れやすい位置へ。つり下がったブロックが塔の上を行き来する軌道を見てみましょう。</description></item>
