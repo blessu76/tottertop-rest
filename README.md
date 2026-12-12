@@ -27,7 +27,7 @@ bash scripts/check.sh --all-langs # 모든 페이지가 12개 언어를 갖췄�
 
 ## GA4 — 이 main 에는 없음 (보류)
 **공개 `origin/main` 에는 Google Analytics 4 가 들어 있지 않다.** `build_site.py` 에 `gtag`·측정 ID가 없고 생성물 어디에도 삽입되지 않는다.
-GA4 삽입 커밋(측정 ID `G-XG4BH800J0`, 공개 도메인에서만 싣는 가드)은 방 그룹 브랜치 `feature/room-c95f_base`(`61e5e1e`·`907a8a9`)에만 있고 **의도적으로 main 에서 뺀 보류 상태**(Davy 결정 대기)다. main 에 넣으려면 운영자 결정이 먼저다.
+GA4 삽입 커밋(공개 도메인에서만 싣는 가드)은 방 그룹 브랜치 `feature/room-c95f_base`(`61e5e1e`·`907a8a9`)에만 있고 **의도적으로 main 에서 뺀 보류 상태**(Davy 결정 대기)다. main 에 넣으려면 운영자 결정이 먼저다.
 
 ## 비공개 킷 ipe_web_kit
 킷 소스는 이 레포(공개)에 커밋하지 않는다 — `vendor/ipe_web_kit.lock`(tag·commit·manifest_sha256)만 커밋한다. 현재 `v0.9.3`(commit `3bedbb9b`).
@@ -39,6 +39,10 @@ CI(`.github/actions/ipe-web-kit`)는 읽기 전용 deploy key(`IPE_WEB_KIT_DEPLO
 ## 배포 (CI)
 `.github/workflows/deploy.yml` — `main` push 시 그린 게이트(`check.sh`)를 돌리고, 통과하면 저장소 루트에서 소스(`content/`·`scripts/`·`tests/`·`ops/`·`vendor/`·`games.json`·`*.md`)를 뺀 나머지를 GitHub Pages 로 올린다.
 `main` push 금지 창: `10:00-11:00`, `13:00-14:30` KST(`ipe_release.json` 의 `push_blackout`).
+
+**UI 배포 전 필수 절차** — 레이아웃·CSS·문구가 바뀌면 배포 전에 Playwright 로 **320·375·768·1280px** 실제 렌더를 확인하고, 캐시 버스팅(`?v=`)을 붙인 뒤 검수 근거(스크린샷 경로·날짜)를 기록한다.
+
+**`/releases/` 정책** — `/releases/` 는 언어별 홈으로 보내는 리다이렉트다(`scripts/build_site.py`). 릴리즈 노트는 앱 안에서만 관리하고 웹에는 두지 않는다.
 
 ## 처리방침·약관
 모든 언어가 각자의 처리방침(`/privacy/`)·약관(`/terms/`) 페이지를 갖고 푸터에서 링크한다.

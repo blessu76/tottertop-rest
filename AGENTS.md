@@ -27,10 +27,10 @@ Codex · Claude · 그 밖의 코딩 에이전트가 이 레포에서 일할 때
 - 사이트 문구·기획·결정 문서의 정본은 `_ipe/foundry/F-026_tiltower/`(및 그 아래 `web/`). 이 레포의 README/주석과 어긋나면 그쪽을 확인한다.
 - `content/pages/<lang>/contact.md` 의 스토어 안내 문구는 앱의 실제 App Store 출시 상태를 따른다 — 고치기 전에 앱이 스토어에 올라갔는지 확인한다.
 
-## GA4 (회사 공용 측정 ID) — 이 main 에는 없음 (보류)
+## GA4 — 보류 (Davy 결정 대기)
 - **공개 `origin/main` 에는 GA4(Google Analytics 4)가 들어 있지 않다.** `build_site.py` 에도 `gtag`·측정 ID가 없고, 생성된 어떤 페이지에도 삽입되지 않는다(`git grep -n "googletagmanager\|gtag(" origin/main -- ':!AGENTS.md' ':!README.md'` → 0건).
-- GA4 삽입 커밋(측정 ID `G-XG4BH800J0`, `build_site.py` 의 `GA_ID`/`gtag_script()`, 공개 도메인에서만 실리는 가드)은 방 그룹 브랜치 `feature/room-c95f_base`(`61e5e1e`·`907a8a9`)에만 있고 **의도적으로 main 에서 뺀 보류 상태**다(Davy 결정 대기). main 에 넣으려면 운영자 결정이 먼저다.
-- 나중에 GA4 를 main 에 넣게 되면: 측정 ID는 회사 공용(`G-XG4BH800J0`, `ipe.rest` 와 같은 속성)이고 게임마다 새 ID 를 만들지 않는다. 공개 도메인(`tottertop.ipe.rest`, 선택적 `www`)에서만 싣고 localhost·프리뷰에서는 아무것도 보내지 않는다. 이때 처리방침 2절·`llms.txt` 도 함께 고친다.
+- GA4 삽입 커밋(`build_site.py` 의 `GA_ID`/`gtag_script()`, 공개 도메인에서만 실리는 가드)은 방 그룹 브랜치 `feature/room-c95f_base`(`61e5e1e`·`907a8a9`)에만 있고 **의도적으로 main 에서 뺀 보류 상태**다(Davy 결정 대기). main 에 넣으려면 운영자 결정이 먼저다.
+- 나중에 GA4 를 main 에 넣게 되면: 측정 ID는 회사 공용(`ipe.rest` 와 같은 속성)이고 게임마다 새 ID 를 만들지 않는다. 공개 도메인(`tottertop.ipe.rest`, 선택적 `www`)에서만 싣고 localhost·프리뷰에서는 아무것도 보내지 않는다. 이때 처리방침 2절·`llms.txt` 도 함께 고친다.
 
 ## 저널 (하루 한 편 · 12개 언어)
 - 원고: `content/journal/<slug>.<lang>.md` — 슬러그 하나를 12개 언어판이 공유한다. 각 파일 front matter: `title`(≤60) · `description`(≤200) · `published`(**KST** `2026-12-09T15:30+09:00`) · `copy_review: iris YYYY-MM-DD`(필수 · 카피 검수 게이트) · 선택 `updated` · `excerpt`(≤200, 없으면 description).
@@ -46,6 +46,8 @@ Codex · Claude · 그 밖의 코딩 에이전트가 이 레포에서 일할 때
 
 ## 작업 규칙
 - 커밋 전 **반드시** `bash scripts/check.sh` → 마지막 줄 `GREEN`. (`check.sh` 5단계: ⓪ 킷 lock → ① 소스 검증 → ② 단위 테스트 → ③ 빌드 최신 → ④ 사이트맵.)
+- **UI 배포 전 필수 절차** — 레이아웃·CSS·문구가 바뀌면 배포 전에 Playwright 로 **320·375·768·1280px** 실제 렌더를 확인한다. 캐시 버스팅(`?v=`)을 붙이고 검수 근거(스크린샷 경로·날짜)를 기록한다.
+- `/releases/` 는 언어별 홈으로 보내는 리다이렉트다 — 릴리즈 노트는 앱 안에서만 관리하고 웹에는 두지 않는다(`scripts/build_site.py` 의 리다이렉트 생성부).
 - `assets/site.css`·`assets/site.js` 를 바꾸면 `games.json` 의 `asset_version` 을 올린다(캐시 버스팅 `?v=`).
 - 테스트: `python3 -m unittest discover -s tests -q`. 테스트용 임시 글·임시 파일은 커밋하지 않는다.
 - 페이지 텍스트는 `content/i18n/<lang>.json` 과 `content/pages/<lang>/*.md` 의 자리표시자 `{{GAME}} {{DOMAIN}} {{OPERATOR}} {{EMAIL}} {{EFFECTIVE}}` 를 쓴다 — 문자열을 코드에 하드코딩하지 않는다.
