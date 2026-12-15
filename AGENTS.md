@@ -7,6 +7,47 @@ Codex · Claude · 그 밖의 코딩 에이전트가 이 레포에서 일할 때
 - 공개 주소 `https://tottertop.ipe.rest` — GitHub Pages, 저장소 루트의 `CNAME` 이 이 도메인이다. 리모트는 공개 레포 `blessu76/tottertop-rest`.
 - 배포는 `.github/workflows/deploy.yml` 이 `main` push 때 돈다(그린 게이트 → 사이트 취합 → Pages 배포).
 
+## 명령 (Commands)
+
+저장소 루트에서 실행한다. 새 클론에 킷이 없을 때만 권한이 있는 로컬 킷 클론의 경로를 입력해 설치한다. 킷이 제공된 워크트리에서는 설치를 건너뛴다.
+
+```sh
+if [ ! -d vendor/ipe_web_kit ]; then
+  printf '로컬 킷 클론 경로를 입력하세요. '
+  read -r kit_dir && python3 scripts/kit_lock.py sync --kit "$kit_dir"
+fi
+```
+
+원본 검증과 단위 테스트는 사이트를 다시 쓰지 않고 실행할 수 있다.
+
+```sh
+python3 scripts/kit_lock.py check
+python3 scripts/build_site.py --check --require-all
+python3 -m unittest discover -s tests -q
+```
+
+사이트 원본을 바꾼 경우에만 첫 줄로 생성물을 갱신한다. 미리보기 서버는 `http://127.0.0.1:8000/ko/`에서 확인한 뒤 `Ctrl+C`로 종료한다.
+
+```sh
+python3 scripts/build_site.py
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+커밋 전에는 아래 검사를 실행한다. Pages 배포는 `.github/workflows/deploy.yml`의 `check` 작업이 통과하면 `deploy` 작업이 수행한다.
+
+```sh
+bash scripts/check.sh --all-langs
+git diff --check
+git diff --cached --check
+```
+
+## 코드 지도 (Code map)
+
+- **홈과 공통 화면** — `scripts/build_site.py`의 `build_home()`은 홈 본문, `render()`는 공통 HTML과 탐색 링크를 만든다. 화면에 표시할 문구는 `content/i18n/`의 언어별 JSON에 둔다.
+- **일반 페이지** — `content/pages/`에서 원고를 수정한다. 새 페이지 종류를 추가할 때는 `PAGE_SLUGS`, `load_pages()`, `build_page()`와 푸터 링크를 함께 확인한다.
+- **저널** — `content/journal/`의 원고를 `load_journal()`이 묶는다. 발행 대상은 `make_ctx()`에서 결정하고 목록·본문·피드는 각각 `build_journal_list()`, `build_post()`, `build_feed()`가 만든다.
+- **테마와 검증** — `assets/site.css`와 `assets/site.js`에서 표시와 전환 동작을 수정한다. 첫 화면의 테마 복원은 `theme_script()`에 있다. 화면과 생성 결과의 회귀 테스트는 `tests/test_build_site.py`에 추가한다.
+
 ## 이름·도메인·운영자 — 정본은 한 곳
 - `games.json` 이 **유일한 정본** — 게임 이름(`name`/`name_ko`), `domain`, `platforms`(지금 `["iOS"]`), `app_store_id`, `operator`, `email`, `langs`(12개), `theme_color`, `asset_version`.
 - 루트 `CNAME` 은 `games.json` 의 `domain` 과 같아야 한다(빌드·검사가 확인).
@@ -58,6 +99,19 @@ Codex · Claude · 그 밖의 코딩 에이전트가 이 레포에서 일할 때
 ## 처리방침·약관
 - 모든 언어가 각자의 처리방침(`/privacy/`)·약관(`/terms/`) 페이지를 갖고, 사이트 푸터에서 링크한다.
 - 법무 확인 대기 문구가 남아 있다 — `content/pages/*/privacy.md` §2/§3, `terms.md` §2 의 `[법무 확인 필요: …]` 표시(영어 정본 기준, 12개 언어 파일에 공유 마커). 스토어 제출 전 운영자가 확인해야 한다. **임의로 지우지 않는다.**
+
+## 하지 말 것 (Don't)
+
+- 생성된 HTML이나 `assets/ipe-lang.js`를 직접 고치거나 `vendor/ipe_web_kit/`을 수정·커밋하지 않는다. 킷 문제는 파일과 줄, 원인, 수정 제안으로 보고한다.
+- 공개 문서나 검사 로그에 비밀값, 추적 ID, 개인 경로를 추가하지 않는다. GA4는 운영자가 결정할 때까지 보류한다. 법무 확인 표시는 임의로 삭제하지 않는다.
+- 검사 목적으로 실제 저널 발행이나 배포를 실행하지 않는다. 원격 브랜치에 강제 push하지 않는다.
+
+## 완료 기준 (Definition of done)
+
+- [ ] 전체 언어 검사 마지막 줄이 `GREEN`이고 두 `git diff` 공백 검사가 오류 없이 끝났다.
+- [ ] `git status --short`로 변경 파일을 확인했다. 사이트 원본 변경 시 생성물을 다시 만들고, 문서만 변경한 경우 생성물 차이가 없는지 확인했다.
+- [ ] UI 변경 시 Playwright로 320·375·768·1280px에서 가로 넘침, 터치 영역(최소 44×44px), 버튼 라벨과 상태 표시가 크고 선명한지 확인하고 스크린샷 경로와 날짜를 기록했다.
+- [ ] 변경된 명령과 운영 규칙은 README.md와 AGENTS.md에 함께 반영했다. 보고에는 변경 파일, 실행한 검사와 결과, 확인하지 못한 항목을 적었다.
 
 ## 문서 위치
 - 이 레포의 문서는 `README.md`(개요·운영)·`AGENTS.md`(이 파일)·`CLAUDE.md`(`@AGENTS.md` 한 줄) 뿐이다.
