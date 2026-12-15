@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ja/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop の開発ノート — ゲームの内容と、作る理由。</description>
 <language>ja</language>
-<lastBuildDate>Mon, 14 Dec 2026 14:57:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 16:58:00 +0900</lastBuildDate>
+<item><title>何度も遊んで積み上げる階数</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-15-floors-that-add-up/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-15-floors-that-add-up/</guid><pubDate>Tue, 15 Dec 2026 16:58:00 +0900</pubDate><description>「記録」で、これまでに積んだ合計階数と獲得したバッジを確認できます。</description></item>
 <item><title>タワーの記録を結果カードでシェア</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-14-share-a-result-card/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-14-share-a-result-card/</guid><pubDate>Mon, 14 Dec 2026 14:57:00 +0900</pubDate><description>カードにはプレイしたモードと階数が載ります。今日のタワーのカードには日付も入ります。</description></item>
 <item><title>今週のタワーにもう一度挑戦</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-13-weekly-second-try/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-13-weekly-second-try/</guid><pubDate>Sun, 13 Dec 2026 15:56:00 +0900</pubDate><description>同じ順番で二度積んでみて、今週の最高階数を確かめましょう。</description></item>
 <item><title>一日一分、最近4週間をひと目で</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-10-minutes-and-streaks/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-10-minutes-and-streaks/</guid><pubDate>Thu, 10 Dec 2026 15:10:00 +0900</pubDate><description>続けて遊んだ日数は連続記録に、遊んだ日ごとの最高到達階はカレンダーに表示されます。</description></item>

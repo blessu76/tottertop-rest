@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/th/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>บันทึกการพัฒนา Tottertop — เกมนี้คืออะไร และทำไมเราจึงสร้างมันขึ้นมา</description>
 <language>th</language>
-<lastBuildDate>Mon, 14 Dec 2026 14:57:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 16:58:00 +0900</lastBuildDate>
+<item><title>จำนวนชั้นที่สะสมจากหลายรอบ</title><link>https://tottertop.ipe.rest/th/journal/2026-12-15-floors-that-add-up/</link><guid isPermaLink="true">https://tottertop.ipe.rest/th/journal/2026-12-15-floors-that-add-up/</guid><pubDate>Tue, 15 Dec 2026 16:58:00 +0900</pubDate><description>เปิดหน้าสถิติเพื่อดูจำนวนชั้นสะสมและเหรียญตราที่ได้รับ</description></item>
 <item><title>แชร์ผลการเล่นในรูปแบบการ์ด</title><link>https://tottertop.ipe.rest/th/journal/2026-12-14-share-a-result-card/</link><guid isPermaLink="true">https://tottertop.ipe.rest/th/journal/2026-12-14-share-a-result-card/</guid><pubDate>Mon, 14 Dec 2026 14:57:00 +0900</pubDate><description>การ์ดบอกโหมดที่เล่นและจำนวนชั้นที่ซ้อนได้ การ์ดหอคอยวันนี้มีวันที่กำกับด้วย</description></item>
 <item><title>ลองเล่นหอคอยสัปดาห์นี้อีกครั้ง</title><link>https://tottertop.ipe.rest/th/journal/2026-12-13-weekly-second-try/</link><guid isPermaLink="true">https://tottertop.ipe.rest/th/journal/2026-12-13-weekly-second-try/</guid><pubDate>Sun, 13 Dec 2026 15:56:00 +0900</pubDate><description>เปรียบเทียบการเล่นสองรอบที่ใช้ลำดับบล็อกเดียวกัน แล้วดูสถิติความสูงของสัปดาห์นี้</description></item>
 <item><title>วันละหนึ่งนาที ย้อนดูสี่สัปดาห์ได้ในพริบตา</title><link>https://tottertop.ipe.rest/th/journal/2026-12-10-minutes-and-streaks/</link><guid isPermaLink="true">https://tottertop.ipe.rest/th/journal/2026-12-10-minutes-and-streaks/</guid><pubDate>Thu, 10 Dec 2026 15:10:00 +0900</pubDate><description>ตัวเลขการเล่นต่อเนื่องนับวันที่เล่นติดกัน ส่วนปฏิทินแสดงความสูงที่ดีที่สุดของแต่ละวันที่เล่น</description></item>
