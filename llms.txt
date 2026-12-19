@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [Sixty seconds of stacking](https://tottertop.ipe.rest/journal/2026-12-19-sixty-seconds-of-stacking/): Time Attack gives you 60 seconds, adds a second for each Perfect landing and takes three away when a tower falls.
 - [Tottertop’s name on an iPhone set to Korean](https://tottertop.ipe.rest/journal/2026-12-17-korean-home-screen-name/): On an iPhone set to Korean, look for 기우뚱탑 under the app icon on the Home Screen.
 - [The floors that add up over many rounds](https://tottertop.ipe.rest/journal/2026-12-15-floors-that-add-up/): Floors stacked in Free play and Today's tower add up toward badges at 500 and 2,000 floors.
 - [Share your result as a card](https://tottertop.ipe.rest/journal/2026-12-14-share-a-result-card/): Tap Share after a round on iPhone to send your floor count and a tower illustration in one image.

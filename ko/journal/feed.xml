@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ko/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>기우뚱탑(Tottertop) 개발 노트 — 게임이 무엇인지, 왜 만드는지.</description>
 <language>ko</language>
-<lastBuildDate>Thu, 17 Dec 2026 15:21:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 16:22:00 +0900</lastBuildDate>
+<item><title>60초 동안 쌓기</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-19-sixty-seconds-of-stacking/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-19-sixty-seconds-of-stacking/</guid><pubDate>Sat, 19 Dec 2026 16:22:00 +0900</pubDate><description>시계는 첫 탭에서 시작합니다. 시간이 다 되기 전에 최대한 많이 쌓아 보세요.</description></item>
 <item><title>iPhone 홈 화면에 표시되는 기우뚱탑 이름</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-17-korean-home-screen-name/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-17-korean-home-screen-name/</guid><pubDate>Thu, 17 Dec 2026 15:21:00 +0900</pubDate><description>아이콘 아래 이름은 iPhone 언어를 따릅니다. 게임 메뉴 언어는 앱 안에서 고를 수 있습니다.</description></item>
 <item><title>여러 판에 걸쳐 쌓이는 층수</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-15-floors-that-add-up/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-15-floors-that-add-up/</guid><pubDate>Tue, 15 Dec 2026 16:58:00 +0900</pubDate><description>기록에서 지금까지 쌓은 층수와 받은 배지를 확인하세요.</description></item>
 <item><title>탑 쌓기 결과를 카드로 공유하기</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-14-share-a-result-card/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-14-share-a-result-card/</guid><pubDate>Mon, 14 Dec 2026 14:57:00 +0900</pubDate><description>카드에는 플레이한 모드와 층수가 표시됩니다. 오늘의 탑 카드에는 날짜도 적힙니다.</description></item>

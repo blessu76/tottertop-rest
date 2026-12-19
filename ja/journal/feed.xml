@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ja/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop の開発ノート — ゲームの内容と、作る理由。</description>
 <language>ja</language>
-<lastBuildDate>Thu, 17 Dec 2026 15:21:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 16:22:00 +0900</lastBuildDate>
+<item><title>60秒でどこまで積めるか</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-19-sixty-seconds-of-stacking/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-19-sixty-seconds-of-stacking/</guid><pubDate>Sat, 19 Dec 2026 16:22:00 +0900</pubDate><description>時計は最初のタップで動き出します。時間切れの前にできるだけ高く積みましょう。</description></item>
 <item><title>iPhoneを韓国語に設定したときのTottertopの名前</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-17-korean-home-screen-name/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-17-korean-home-screen-name/</guid><pubDate>Thu, 17 Dec 2026 15:21:00 +0900</pubDate><description>アイコンの下の名前はiPhoneの言語に従います。ゲーム内の表示言語はアプリで選べます。</description></item>
 <item><title>何度も遊んで積み上げる階数</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-15-floors-that-add-up/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-15-floors-that-add-up/</guid><pubDate>Tue, 15 Dec 2026 16:58:00 +0900</pubDate><description>「記録」で、これまでに積んだ合計階数と獲得したバッジを確認できます。</description></item>
 <item><title>タワーの記録を結果カードでシェア</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-14-share-a-result-card/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-14-share-a-result-card/</guid><pubDate>Mon, 14 Dec 2026 14:57:00 +0900</pubDate><description>カードにはプレイしたモードと階数が載ります。今日のタワーのカードには日付も入ります。</description></item>

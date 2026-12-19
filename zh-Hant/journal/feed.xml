@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/zh-Hant/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop 開發筆記 — 這款遊戲是什麼，以及我們為什麼要做它。</description>
 <language>zh-Hant</language>
-<lastBuildDate>Thu, 17 Dec 2026 15:21:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 16:22:00 +0900</lastBuildDate>
+<item><title>六十秒能疊多高</title><link>https://tottertop.ipe.rest/zh-Hant/journal/2026-12-19-sixty-seconds-of-stacking/</link><guid isPermaLink="true">https://tottertop.ipe.rest/zh-Hant/journal/2026-12-19-sixty-seconds-of-stacking/</guid><pubDate>Sat, 19 Dec 2026 16:22:00 +0900</pubDate><description>計時從你第一次點按開始。在時間用完前盡量往上疊。</description></item>
 <item><title>iPhone 設為韓文時的 Tottertop 名稱</title><link>https://tottertop.ipe.rest/zh-Hant/journal/2026-12-17-korean-home-screen-name/</link><guid isPermaLink="true">https://tottertop.ipe.rest/zh-Hant/journal/2026-12-17-korean-home-screen-name/</guid><pubDate>Thu, 17 Dec 2026 15:21:00 +0900</pubDate><description>圖示下方的名稱取決於 iPhone 的語言。遊戲內的選單語言可以另外選擇。</description></item>
 <item><title>一局一局累積的層數</title><link>https://tottertop.ipe.rest/zh-Hant/journal/2026-12-15-floors-that-add-up/</link><guid isPermaLink="true">https://tottertop.ipe.rest/zh-Hant/journal/2026-12-15-floors-that-add-up/</guid><pubDate>Tue, 15 Dec 2026 16:58:00 +0900</pubDate><description>到「紀錄」查看你目前的累積層數和已取得的徽章。</description></item>
 <item><title>用結果卡分享這一局的成績</title><link>https://tottertop.ipe.rest/zh-Hant/journal/2026-12-14-share-a-result-card/</link><guid isPermaLink="true">https://tottertop.ipe.rest/zh-Hant/journal/2026-12-14-share-a-result-card/</guid><pubDate>Mon, 14 Dec 2026 14:57:00 +0900</pubDate><description>卡片會顯示你玩的模式和疊出的層數。「今日之塔」的卡片還會標上日期。</description></item>
