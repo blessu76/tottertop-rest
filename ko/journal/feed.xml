@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ko/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>기우뚱탑(Tottertop) 개발 노트 — 게임이 무엇인지, 왜 만드는지.</description>
 <language>ko</language>
-<lastBuildDate>Mon, 21 Dec 2026 16:55:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 12:11:00 +0900</lastBuildDate>
+<item><title>쌓으면서 얻는 칭호</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-22-titles-as-you-climb/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-22-titles-as-you-climb/</guid><pubDate>Tue, 22 Dec 2026 12:11:00 +0900</pubDate><description>역대 최고 층수가 칭호를 정하고, 결과 화면은 다음에 노릴 칭호를 알려 줍니다.</description></item>
 <item><title>한 가지 모양, 여섯 가지 재질</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-21-one-shape-six-materials/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-21-one-shape-six-materials/</guid><pubDate>Mon, 21 Dec 2026 16:55:00 +0900</pubDate><description>설정에서 재질을 고르면 탑과 다음 블록 예고, 홈 화면에 같은 재질이 나타납니다.</description></item>
 <item><title>기울지 않는 탑</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-20-the-tower-that-never-tilts/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-20-the-tower-that-never-tilts/</guid><pubDate>Sun, 20 Dec 2026 12:24:00 +0900</pubDate><description>8개 판, 판마다 별 3개. 정확하게 3번 연속 얹으면 블록이 한 칸 넓어져요.</description></item>
 <item><title>60초 동안 쌓기</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-19-sixty-seconds-of-stacking/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-19-sixty-seconds-of-stacking/</guid><pubDate>Sat, 19 Dec 2026 16:22:00 +0900</pubDate><description>시계는 첫 탭에서 시작합니다. 시간이 다 되기 전에 최대한 많이 쌓아 보세요.</description></item>

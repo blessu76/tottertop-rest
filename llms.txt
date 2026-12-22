@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [The titles you climb into](https://tottertop.ipe.rest/journal/2026-12-22-titles-as-you-climb/): Reaching 6, 12, 20, 30 and 45 floors in one round earns five titles, from Stacker up to Legend.
 - [One shape, six materials](https://tottertop.ipe.rest/journal/2026-12-21-one-shape-six-materials/): Block style changes how your blocks look — Classic, Wood, Jelly, Stone, Studs or Neon — while the shape and the physics stay the same.
 - [The tower that never tilts](https://tottertop.ipe.rest/journal/2026-12-20-the-tower-that-never-tilts/): In the Tilt-Free Zone the tower stays upright: any part hanging over the edge is trimmed off and only the overlap remains.
 - [Sixty seconds of stacking](https://tottertop.ipe.rest/journal/2026-12-19-sixty-seconds-of-stacking/): Time Attack gives you 60 seconds, adds a second for each Perfect landing and takes three away when a tower falls.
