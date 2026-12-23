@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [Badges you never lose](https://tottertop.ipe.rest/journal/2026-12-23-badges-you-never-lose/): Tottertop has twelve badges. Because each one looks at your best or your total, once earned it stays earned.
 - [The titles you climb into](https://tottertop.ipe.rest/journal/2026-12-22-titles-as-you-climb/): Reaching 6, 12, 20, 30 and 45 floors in one round earns five titles, from Stacker up to Legend.
 - [One shape, six materials](https://tottertop.ipe.rest/journal/2026-12-21-one-shape-six-materials/): Block style changes how your blocks look — Classic, Wood, Jelly, Stone, Studs or Neon — while the shape and the physics stay the same.
 - [The tower that never tilts](https://tottertop.ipe.rest/journal/2026-12-20-the-tower-that-never-tilts/): In the Tilt-Free Zone the tower stays upright: any part hanging over the edge is trimmed off and only the overlap remains.
