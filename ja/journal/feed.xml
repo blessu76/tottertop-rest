@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ja/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop の開発ノート — ゲームの内容と、作る理由。</description>
 <language>ja</language>
-<lastBuildDate>Wed, 23 Dec 2026 17:13:00 +0900</lastBuildDate>
+<lastBuildDate>Thu, 24 Dec 2026 15:44:00 +0900</lastBuildDate>
+<item><title>スマホに従う音</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-24-sound-that-follows-your-phone/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-24-sound-that-follows-your-phone/</guid><pubDate>Thu, 24 Dec 2026 15:44:00 +0900</pubDate><description>設定のスイッチ2つ。スマホがサイレントならゲームも静かです。</description></item>
 <item><title>失くならないバッジ</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-23-badges-you-never-lose/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-23-badges-you-never-lose/</guid><pubDate>Wed, 23 Dec 2026 17:13:00 +0900</pubDate><description>記録のチャレンジで、達成したバッジとまだ残っているバッジを確認できます。</description></item>
 <item><title>積みながら得る称号</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-22-titles-as-you-climb/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-22-titles-as-you-climb/</guid><pubDate>Tue, 22 Dec 2026 12:11:00 +0900</pubDate><description>自己ベストの階数が称号を決め、結果画面が次に狙う称号を教えてくれます。</description></item>
 <item><title>ひとつの形、六つの素材</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-21-one-shape-six-materials/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-21-one-shape-six-materials/</guid><pubDate>Mon, 21 Dec 2026 16:55:00 +0900</pubDate><description>設定で素材を選ぶと、タワーと次のブロックの予告、ホーム画面に同じ素材が現れます。</description></item>
