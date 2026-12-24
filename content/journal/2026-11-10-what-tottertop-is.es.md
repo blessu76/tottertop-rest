@@ -15,7 +15,7 @@ Una grúa se balancea sobre una torre. La torre ya se tambalea. Cuando tocas una
 
 Esos son todos los controles. No hay menús que aprender ni objetos que coleccionar: miras la grúa, calculas dónde caerá el bloque y eliges el momento de tocar. Cuando la torre se cae, la partida termina y empiezas otra.
 
-Una partida dura cerca de un minuto y el juego es para un solo jugador. Está previsto para iOS y Android, y el sitio —y el juego, cuando llegue— está previsto en 12 idiomas.
+Una partida dura cerca de un minuto y el juego es para un solo jugador. Ya está en iOS, Android sigue en camino, y el sitio —y el juego, cuando llegue— está previsto en 12 idiomas.
 
 ## Por qué este juego
 

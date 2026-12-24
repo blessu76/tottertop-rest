@@ -15,7 +15,7 @@ Ein Kran schwingt über einem Turm. Der Turm wackelt bereits. Wenn du einmal tip
 
 Das ist die gesamte Steuerung. Es gibt keine Menüs, die man lernen müsste, und nichts zu sammeln: Du beobachtest den Kran, schätzt ein, wo der Block landen wird, und wählst den Moment zum Tippen. Kippt der Turm, ist die Runde vorbei, und du beginnst eine neue.
 
-Eine Runde dauert etwa eine Minute, und das Spiel ist ein Einzelspielerspiel. Geplant sind iOS und Android, und die Website – und das Spiel, wenn es erscheint – sind für 12 Sprachen geplant.
+Eine Runde dauert etwa eine Minute, und das Spiel ist ein Einzelspielerspiel. iOS ist da, Android folgt noch, und die Website – und das Spiel, wenn es erscheint – sind für 12 Sprachen geplant.
 
 ## Warum dieses Spiel
 

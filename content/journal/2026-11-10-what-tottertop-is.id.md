@@ -15,7 +15,7 @@ Sebuah derek berayun di atas menara. Menaranya sudah bergoyang. Saat kamu menget
 
 Itulah seluruh kontrolnya. Tidak ada menu yang perlu dipelajari dan tidak ada item yang perlu dikumpulkan: kamu memperhatikan derek, memperkirakan di mana balok akan mendarat, lalu memilih saat untuk mengetuk. Ketika menara terguling, ronde berakhir, dan kamu mulai yang baru.
 
-Satu ronde berlangsung sekitar satu menit, dan gimnya dimainkan sendiri. Gim ini direncanakan untuk iOS dan Android, dan situsnya — serta gimnya, kalau sudah hadir — direncanakan dalam 12 bahasa.
+Satu ronde berlangsung sekitar satu menit, dan gimnya dimainkan sendiri. Gim ini sudah hadir di iOS, Android menyusul, dan situsnya — serta gimnya, kalau sudah hadir — direncanakan dalam 12 bahasa.
 
 ## Mengapa gim ini
 

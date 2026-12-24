@@ -15,7 +15,7 @@ Bir vinç, bir kulenin üzerinde sallanıyor. Kule zaten sallanıyor. Bir kez do
 
 Kontroller bundan ibaret. Öğrenilecek menü yok, toplanacak eşya yok: vinci izlersiniz, bloğun nereye düşeceğini kestirirsiniz ve dokunacağınız anı seçersiniz. Kule devrilince tur biter ve yenisine başlarsınız.
 
-Bir tur yaklaşık bir dakika sürer ve oyun tek oyunculudur. iOS ve Android için planlanıyor; site ve — oyun çıktığında — oyunun kendisi de 12 dilde planlanıyor.
+Bir tur yaklaşık bir dakika sürer ve oyun tek oyunculudur. iOS'ta yayında, Android yolda; site ve — oyun çıktığında — oyunun kendisi de 12 dilde planlanıyor.
 
 ## Neden bu oyun
 

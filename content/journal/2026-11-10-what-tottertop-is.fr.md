@@ -15,7 +15,7 @@ Une grue se balance au-dessus d'une tour. La tour vacille déjà. Quand vous tou
 
 Ce sont là toutes les commandes. Pas de menus à apprendre, pas d'objets à ramasser : vous regardez la grue, vous estimez où le bloc va tomber, et vous choisissez le moment de toucher. Quand la tour bascule, la partie est finie, et vous en recommencez une.
 
-Une partie dure environ une minute, et le jeu se joue en solo. Il est prévu sur iOS et Android, et le site — ainsi que le jeu, le moment venu — est prévu en 12 langues.
+Une partie dure environ une minute, et le jeu se joue en solo. Il est disponible sur iOS, Android arrive bientôt, et le site — ainsi que le jeu, le moment venu — est prévu en 12 langues.
 
 ## Pourquoi ce jeu
 

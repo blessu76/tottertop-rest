@@ -320,7 +320,7 @@ class AppStoreReleaseTests(unittest.TestCase):
                 section = re.search(r'<section[^>]*id="app-store"[^>]*>.*?</section>', page, re.S)
                 self.assertIsNotNone(section)
                 store = re.findall(r'<a class="btn store" href="([^"]+)"', page)
-                self.assertEqual(store, [bs.APP_STORE_URL.get(l, bs.APP_STORE_URL["default"])])
+                self.assertEqual(store, [bs.store_url(l, "web_hero")])
                 self.assertIn('href="%s"' % store[0], section.group(0))
 
     def test_store_button_is_text_only(self):
@@ -332,13 +332,13 @@ class AppStoreReleaseTests(unittest.TestCase):
     def test_korean_uses_the_korean_storefront_everyone_else_the_generic_link(self):
         # evidence: apps.apple.com/kr/app/id... is the Korean storefront; the country-less link is owner-verified HTTP 200
         ko = self.files["ko/index.html"]
-        self.assertIn('href="https://apps.apple.com/kr/app/id%s"' % bs.APP_STORE_ID, ko)
+        self.assertIn('href="https://apps.apple.com/kr/app/apple-store/id%s?ct=web_hero&mt=8"' % bs.APP_STORE_ID, ko)
         self.assertNotIn('href="https://apps.apple.com/app/id', ko)
         for l in self.ctx.langs:
             if l == "ko":
                 continue
             with self.subTest(lang=l):
-                self.assertIn('href="https://apps.apple.com/app/id%s"' % bs.APP_STORE_ID, self.files[bs.path_home(l).lstrip("/") + "index.html"])
+                self.assertIn('href="%s"' % bs.store_url(l, "web_hero"), self.files[bs.path_home(l).lstrip("/") + "index.html"])
 
     def test_home_announces_iphone_availability(self):
         for l in self.ctx.langs:
@@ -349,11 +349,98 @@ class AppStoreReleaseTests(unittest.TestCase):
                 self.assertIn(bs.esc(self.ctx.t(l, "hero_note")), page)
                 self.assertNotIn("Coming soon", page)
 
-    def test_no_android_claims_on_the_home_page(self):
+    def test_hero_shows_the_release_line_and_the_footer_links_the_store(self):
+        # the one-line availability note (iOS out / Android coming) sits in the hero, and the footer carries the
+        # second tracked store link; every real page gets the banner, while the retired-language redirect stubs
+        # (pt zh ar hi ru — kit redirects, a different shape) do not.
         for l in self.ctx.langs:
-            rel = bs.path_home(l).lstrip("/") + "index.html"
+            home = self.files[bs.path_home(l).lstrip("/") + "index.html"]
             with self.subTest(lang=l):
-                self.assertNotIn("Android", self.files[rel], "%s home still claims Android" % l)
+                self.assertIn(bs.esc(self.ctx.t(l, "hero_release")), home)
+                self.assertIn(bs.ITUNES_BANNER, home)
+                self.assertEqual(home.count('class="foot-store"'), 1)
+                self.assertIn('href="%s"' % bs.store_url(l, "web_footer"), home)
+        for rel, page in self.files.items():
+            if not rel.endswith(".html") or "http-equiv" in page:
+                continue  # skip the noindex redirect stubs
+            with self.subTest(page=rel):
+                self.assertIn(bs.ITUNES_BANNER, page)
+
+    def test_store_links_carry_the_campaign_token_but_never_pt(self):
+        # ct names the tapped place (web_hero / web_footer); pt is deliberately left out until its value is decided
+        for l in self.ctx.langs:
+            home = self.files[bs.path_home(l).lstrip("/") + "index.html"]
+            with self.subTest(lang=l):
+                self.assertIn("?ct=web_hero&mt=8", home)
+                self.assertIn("?ct=web_footer&mt=8", home)
+        for rel, page in self.files.items():
+            if not rel.endswith(".html"):
+                continue
+            with self.subTest(page=rel):
+                self.assertNotIn("ct=web_hero&amp;", page)
+                self.assertNotIn("&amp;mt=8", page)
+
+    def test_android_is_only_ever_announced_as_not_yet_out(self):
+        # Owner request (2026-12-24): the home hero says iOS is out and Android is coming, in every language. The
+        # rule below is about claims: no page may put Android (or its translations) within a release announcement,
+        # the one place the release line itself names "Android coming soon" aside. It is not a ban on the word — a
+        # journal post about making the game for both platforms may mention Android (2026-11-19-the-silent-switch does).
+        # Only the words that FOLLOW the Android mention decide whether the sentence is a release claim: a claim
+        # reads "…Android is out" / "Android 출시", while a negation right after it ("Android 준비 중", "Android
+        # coming soon") reads as not-yet. Looking backwards would wrongly catch an unrelated "iOS 출시했고" before it,
+        # so the window is the 40 characters after the mention.
+        android_words = ("Android", "アンドロイド", "安卓", "แอนดรอยด์")
+        release_words = ("출시", "配信", "推出", " disponib", " disponible", "verfügbar", "tersedia", "วางจำหน่าย",
+                         "Đã có", "yayında", "available", "Out now", "Jetzt", "Ya ", "Já ", "Kini", "即将")
+        negation_words = ("준비 중", "계획하고", "予定", "準備中", "計畫", "sigue en camino", "ainda vem",
+                          "bientôt", "arrive", "folgt noch", "menyusul", "ตามมา", "đang tới", "yolda",
+                          "still coming", "coming soon", "in Vorbereitung", "segera", "sắp ra mắt")
+        all_release_lines = [bs.esc(self.ctx.t(l2, "hero_release")) for l2 in self.ctx.langs]
+        for l in self.ctx.langs:
+            home = self.files[bs.path_home(l).lstrip("/") + "index.html"]
+            with self.subTest(lang=l):
+                self.assertIn(bs.esc(self.ctx.t(l, "hero_release")), home)
+        for rel, page in self.files.items():
+            if not rel.endswith(".html") or "http-equiv" in page:
+                continue
+            with self.subTest(page=rel):
+                claimable = page
+                for line in all_release_lines:
+                    claimable = claimable.replace(line, "")  # the availability line may name Android
+                for word in android_words:
+                    for m in re.finditer(re.escape(word), claimable):
+                        after = claimable[m.end():m.end() + 40]
+                        # a silent / vibrate setting is not a release claim (the 2026-12-24 sound post says the
+                        # switches follow an Android phone's system setting — availability is not in question).
+                        device_context = any(dw in after for dw in ("silent", "静音", "靜音", "vibrate", "震動",
+                                                                     "der Stummschaltung", "silencioso", "en silencio",
+                                                                     "vibration", "無音", "マナーモード"))
+                        negation = any(nw in after for nw in negation_words)
+                        self.assertFalse(any(rw in after for rw in release_words) and not device_context and not negation,
+                                         "%s may not announce Android as out: [%s]…%s" % (rel, word, after))
+
+    def test_hero_release_line_has_a_narrow_screen_rule(self):
+        # the line sits on its own row between the lead and the CTA, and wraps instead of pushing the button:
+        # a 30rem media query keeps it one readable size on 320/375px while the desktop rule stays the default.
+        css = (REPO / "assets/site.css").read_text(encoding="utf-8")
+        self.assertIn(".landing-hero p {", css)          # shared lead + release styling still exists
+        self.assertIn(".landing-hero .landing-release {", css)
+        self.assertRegex(css, r"@media \(max-width: 30rem\)\s*\{[^}]*\.landing-hero \.landing-release")
+        # the release line keeps the lead's 44ch wrap (it must not set its own width) and is a block <p> above
+        # the CTA, so on a 320px phone it wraps inside its own row and can never push the button sideways.
+        rel_rule = re.search(r"\.landing-hero \.landing-release\s*\{([^}]*)\}", css).group(1)
+        self.assertNotIn("width", rel_rule)
+        self.assertNotIn("nowrap", rel_rule)
+
+    def test_release_line_wraps_on_a_320px_phone_in_every_language(self):
+        # 320px minus the .wrap padding leaves roughly 288px for the hero copy. No single unbreakable word may be
+        # wider than that (a long token would widen the box and push the layout instead of wrapping).
+        for l in self.ctx.langs:
+            line = self.ctx.t(l, "hero_release")
+            longest = max(line.split(), key=len)
+            with self.subTest(lang=l, token=longest):
+                # 288px / ~13px per char at the 320px rule ≈ 22 chars of headroom; 16 is a safe hard ceiling
+                self.assertLessEqual(len(longest), 16, "word %r is too long to wrap cleanly at 320px" % longest)
 
     def test_game_json_ld_has_the_install_url(self):
         for f, text in self.files.items():

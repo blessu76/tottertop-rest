@@ -15,7 +15,7 @@ A crane swings above a tower. The tower is already wobbling. When you tap once, 
 
 That is all of the controls. There are no menus to learn and no items to collect: you watch the crane, work out where the block will land, and pick the moment to tap. When the tower tips, the round ends, and you start a new one.
 
-A round lasts about a minute, and the game is single player. It is planned for iOS and Android, and the site — and the game, when it arrives — is planned for 12 languages.
+A round lasts about a minute, and the game is single player. It is out on iOS, Android is still coming, and the site — and the game, when it arrives — is planned for 12 languages.
 
 ## Why this game
 

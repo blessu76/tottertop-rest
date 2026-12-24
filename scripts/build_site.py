@@ -62,6 +62,16 @@ APP_STORE_ID = GAME["app_store_id"]  # public App Store numeric ID — the one p
 # country-less .../app/id... link (owner-verified HTTP 200 — its storefront resolution is left to Apple).
 APP_STORE_URL = {"ko": "https://apps.apple.com/kr/app/id%s" % APP_STORE_ID,
                  "default": "https://apps.apple.com/app/id%s" % APP_STORE_ID}
+# Apple Smart App Banner (Safari, iOS): app-id from games.json, so the number lives in one place only.
+ITUNES_BANNER = '<meta name="apple-itunes-app" content="app-id=%s">' % APP_STORE_ID
+
+
+def store_url(lang, ct):
+    """Store link with the campaign token (ct) that names the place it was tapped from; pt is left out until decided."""
+    base = APP_STORE_URL.get(lang, APP_STORE_URL["default"])
+    return base.replace("/app/", "/app/apple-store/", 1) + "?ct=" + ct + "&mt=8"
+
+
 ASSET_V = GAME["asset_version"]  # bump (games.json) when assets/site.css or site.js change — cache busting ?v=
 KST = dt.timezone(dt.timedelta(hours=9))
 PAGES_UPDATED = GAME["pages_updated"]  # sitemap lastmod of the pages — bump by hand (games.json) when their text changes
@@ -100,6 +110,7 @@ MAIN_LANGS = tuple(GAME["main_langs"])
 KEYS = (
     "nav_home nav_privacy nav_terms nav_contact nav_journal skip lang_label status_badge "
     "ai_note ai_orig crumb_home footer_line home_title home_desc hero_h1 hero_h1_end hero_lead hero_summary hero_note "
+    "hero_release store_link "
     "theme_day_name theme_night_name theme_night_switch nav_play play_h play_p play_caption "
     "daily_h daily_p free_h free_p night_alt play_alt calendar_alt not_found store_cta fact1 fact2 fact3 fact4 fact5 "
     "gallery_h gallery_lead gallery_rank_alt gallery_rank_cap gallery_zone_alt gallery_zone_cap gallery_zone_result_alt gallery_zone_result_cap "
@@ -437,7 +448,7 @@ def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website",
     canonical = url(path)
     head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width,initial-scale=1">',
             "<title>%s</title>" % esc(title), '<meta name="description" content="%s">' % esc(desc),
-            '<meta name="author" content="ipe()">']
+            '<meta name="author" content="ipe()">', ITUNES_BANNER]
     head.append('<meta name="robots" content="%s">' % ("noindex,follow" if noindex else "index,follow,max-image-preview:large"))
     head.append('<link rel="canonical" href="%s">' % esc(canonical))
     if hreflang and len(alt) > 1:
@@ -483,7 +494,8 @@ def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website",
                   '' if home else '<a class="ipe-link" href="https://ipe.rest/">ipe.rest<span aria-hidden="true"> ↗</span></a>',
                   switch, esc(t("theme_night_switch")), esc(t("theme_day_name")), esc(t("theme_night_name")))
     foot_links = " · ".join(['<a href="%s">%s</a>' % (esc(path_page(lang, s)), esc(t("nav_" + s))) for s in PAGE_SLUGS] +
-                            ['<a href="%s">%s</a>' % (esc(path_journal(jl)), esc(journal_label))])
+                            ['<a href="%s">%s</a>' % (esc(path_journal(jl)), esc(journal_label))] +
+                            ['<a class="foot-store" href="%s" rel="noopener" data-store="ios">%s</a>' % (store_url(lang, "web_footer"), esc(t("store_link")))])
     footer = ('<footer class="site-footer"><div class="wrap"><p class="foot-tag">%s <a href="https://ipe.rest/">ipe.rest</a></p>'
               '<p class="foot-links">%s</p><p class="foot-small">© 2026 ipe() · %s</p></div></footer>') % (
         esc(t("footer_line")), foot_links, esc(t("status_badge")))
@@ -523,12 +535,12 @@ def build_home(ctx, lang):
     art = "assets/home" if lang == "en" else "../assets/home"
     shots = f"{art}/{lang}"
     shot = lambda name: f"{shots}/{name}.webp?v={ASSET_V}"  # noqa: E731  cache-bust the home screenshots too
-    store_url = esc(APP_STORE_URL.get(lang, APP_STORE_URL["default"]))
+    store_url_hero = store_url(lang, "web_hero")
     body = (
         f'<section class="landing-hero" id="app-store" aria-labelledby="hero-title">'
         f'<div class="wrap landing-hero-copy"><h1 id="hero-title">{t("hero_h1")} <span>{t("hero_h1_end")}</span></h1>'
-        f'<p>{t("hero_summary")}</p>'
-        f'<a class="btn store" href="{store_url}" rel="noopener" data-store="ios" data-storefront="{lang}">'
+        f'<p>{t("hero_summary")}</p><p class="landing-release">{t("hero_release")}</p>'
+        f'<a class="btn store" href="{store_url_hero}" rel="noopener" data-store="ios" data-storefront="{lang}">'
         f'{t("store_cta")} <span aria-hidden="true">↗</span></a><p class="landing-note">{t("hero_note")}</p></div>'
         f'<div class="landing-day-stage" aria-hidden="true"><span class="landing-cloud"></span><span class="landing-cloud"></span>'
         f'<img src="{art}/block-tower.webp?v={ASSET_V}" alt="" width="800" height="1000" loading="lazy"></div>'

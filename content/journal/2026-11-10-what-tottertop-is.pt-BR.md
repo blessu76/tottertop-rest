@@ -15,7 +15,7 @@ Um guindaste balança sobre uma torre. A torre já está balançando. Quando voc
 
 Esses são todos os controles. Não há menus para aprender nem itens para coletar: você observa o guindaste, calcula onde o bloco vai cair e escolhe o momento de tocar. Quando a torre tomba, a partida termina e você começa outra.
 
-Uma partida dura cerca de um minuto, e o jogo é para um jogador só. A previsão é para iOS e Android, e o site — e o jogo, quando chegar — está previsto para 12 idiomas.
+Uma partida dura cerca de um minuto, e o jogo é para um jogador só. Já está no iOS, o Android ainda vem, e o site — e o jogo, quando chegar — está previsto para 12 idiomas.
 
 ## Por que este jogo
 

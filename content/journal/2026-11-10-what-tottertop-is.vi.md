@@ -15,7 +15,7 @@ Một cần cẩu đung đưa phía trên tòa tháp. Tòa tháp vốn đã đan
 
 Điều khiển chỉ có vậy. Không có menu nào để học, không có vật phẩm nào để sưu tầm: bạn nhìn cần cẩu, đoán xem khối sẽ rơi ở đâu, và chọn thời điểm để chạm. Khi tháp đổ, ván kết thúc, và bạn bắt đầu ván mới.
 
-Một ván kéo dài khoảng một phút, và trò chơi dành cho một người chơi. Trò dự kiến ra mắt trên iOS và Android, còn trang web — và cả trò chơi khi nó ra mắt — dự kiến có 12 ngôn ngữ.
+Một ván kéo dài khoảng một phút, và trò chơi dành cho một người chơi. Trò đã có trên iOS, Android vẫn đang tới, còn trang web — và cả trò chơi khi nó ra mắt — dự kiến có 12 ngôn ngữ.
 
 ## Vì sao là trò chơi này
 
