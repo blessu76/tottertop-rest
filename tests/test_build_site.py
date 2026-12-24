@@ -381,14 +381,21 @@ class HomeThemeTests(unittest.TestCase):
                 for post in ctx.posts_in(lang)[:bs.HOME_JOURNAL_CARDS]:
                     self.assertIn('href="%s"' % bs.path_post(lang, post["slug"]), page)
                 sources = re.findall(r'<img src="([^"]*assets/home/[^"]+)"', page)
-                self.assertCountEqual(
-                    [urljoin(path, src) for src in sources],
-                    ["/assets/home/app-icon.webp", "/assets/home/block-tower.webp"]
-                    + [f"/assets/home/{lang}/{name}.webp" for name in ("play", "night", "calendar")],
-                )
+                paths = {}
                 for src in sources:
                     self.assertFalse(src.startswith("/"))
-                    self.assertTrue((REPO / urljoin(path, src).lstrip("/")).is_file(), src)
+                    url_path, _, query = src.partition("?")
+                    resolved = urljoin(path, url_path)
+                    paths.setdefault(resolved, []).append(query)
+                    self.assertTrue((REPO / resolved.lstrip("/")).is_file(), src)
+                    self.assertEqual(query, "v=%s" % bs.ASSET_V, src)
+                self.assertCountEqual(
+                    sorted(paths),
+                    ["/assets/home/app-icon.webp", "/assets/home/block-tower.webp"]
+                    + [f"/assets/home/{lang}/{name}.webp" for name in ("play", "night", "calendar", "leaderboard", "zone")],
+                )
+                # play.webp appears twice (the play stack and the Tilt-Free Zone gallery card) — both must carry the cache version
+                self.assertEqual(len(paths[f"/assets/home/{lang}/play.webp"]), 2)
 
     def test_games_json_is_the_one_source_for_the_store_id(self):
         g = json.loads((REPO / "games.json").read_text(encoding="utf-8"))

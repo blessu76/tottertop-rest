@@ -102,6 +102,7 @@ KEYS = (
     "ai_note ai_orig crumb_home footer_line home_title home_desc hero_h1 hero_h1_end hero_lead hero_summary hero_note "
     "theme_day_name theme_night_name theme_night_switch nav_play play_h play_p play_caption "
     "daily_h daily_p free_h free_p night_alt play_alt calendar_alt not_found store_cta fact1 fact2 fact3 fact4 fact5 "
+    "gallery_h gallery_lead gallery_rank_alt gallery_rank_cap gallery_zone_alt gallery_zone_cap gallery_zone_result_alt gallery_zone_result_cap "
     "journal_h journal_lead journal_all journal_more journal_empty journal_desc journal_rss journal_back journal_feed_title journal_en"
 ).split()
 # never in public text: local paths, internal tools, secrets
@@ -468,7 +469,7 @@ def render(ctx, lang, *, path, title, desc, body, graph, alt, og_type="website",
     if home:
         navlinks[0] = ("#play", t("nav_play"), "play", "")
     brand_name = GAME["name_ko"] if home and lang == "ko" else NAME
-    brand_img = ("assets/home/app-icon.webp" if lang == "en" else "../assets/home/app-icon.webp") if home else "/assets/logo.svg"
+    brand_img = (("assets/home/app-icon.webp" if lang == "en" else "../assets/home/app-icon.webp") + "?v=" + ASSET_V) if home else "/assets/logo.svg"
     nav_html = "".join('<a href="%s"%s%s>%s</a>' % (esc(h), extra, ' aria-current="page"' if nav == k else "", esc(label)) for h, label, k, extra in navlinks)
     header = ('<header class="site-header"><div class="wrap bar"><a class="brand" href="%s" aria-label="%s">'
               '<img src="%s" alt="" width="28" height="28"><span>%s</span></a>'
@@ -521,6 +522,7 @@ def build_home(ctx, lang):
     t = lambda k: esc(ctx.t(lang, k))  # noqa: E731
     art = "assets/home" if lang == "en" else "../assets/home"
     shots = f"{art}/{lang}"
+    shot = lambda name: f"{shots}/{name}.webp?v={ASSET_V}"  # noqa: E731  cache-bust the home screenshots too
     store_url = esc(APP_STORE_URL.get(lang, APP_STORE_URL["default"]))
     body = (
         f'<section class="landing-hero" id="app-store" aria-labelledby="hero-title">'
@@ -529,18 +531,29 @@ def build_home(ctx, lang):
         f'<a class="btn store" href="{store_url}" rel="noopener" data-store="ios" data-storefront="{lang}">'
         f'{t("store_cta")} <span aria-hidden="true">↗</span></a><p class="landing-note">{t("hero_note")}</p></div>'
         f'<div class="landing-day-stage" aria-hidden="true"><span class="landing-cloud"></span><span class="landing-cloud"></span>'
-        f'<img src="{art}/block-tower.webp" alt="" width="800" height="1000" loading="lazy"></div>'
+        f'<img src="{art}/block-tower.webp?v={ASSET_V}" alt="" width="800" height="1000" loading="lazy"></div>'
         f'<div class="landing-night-stage"><span class="landing-stars" aria-hidden="true">✦ <span>✧</span></span>'
-        f'<div class="landing-phone"><img src="{shots}/night.webp" alt="{t("night_alt")}" width="520" height="1130" loading="lazy"></div></div>'
+        f'<div class="landing-phone"><img src="{shot("night")}" alt="{t("night_alt")}" width="520" height="1130" loading="lazy"></div></div>'
         '</section>'
         f'<section class="landing-play" id="play" aria-labelledby="play-title"><div class="wrap landing-play-layout">'
         f'<div class="landing-play-copy"><h2 id="play-title">{t("play_h")}</h2><p>{t("play_p")}</p>'
         f'<dl><div><dt>{t("daily_h")}</dt><dd>{t("daily_p")}</dd></div>'
         f'<div><dt>{t("free_h")}</dt><dd>{t("free_p")}</dd></div></dl></div>'
         f'<figure class="landing-play-scene"><div class="landing-play-art">'
-        f'<div class="landing-phone landing-phone-record"><img src="{shots}/calendar.webp" alt="{t("calendar_alt")}" width="520" height="1130" loading="lazy"></div>'
-        f'<div class="landing-phone landing-phone-play"><img src="{shots}/play.webp" alt="{t("play_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'<div class="landing-phone landing-phone-record"><img src="{shot("calendar")}" alt="{t("calendar_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'<div class="landing-phone landing-phone-play"><img src="{shot("play")}" alt="{t("play_alt")}" width="520" height="1130" loading="lazy"></div>'
         f'</div><figcaption>{t("play_caption")}</figcaption></figure></div></section>')
+    body += (
+        f'<section class="landing-gallery" id="gallery" aria-labelledby="gallery-title"><div class="wrap">'
+        f'<h2 id="gallery-title">{t("gallery_h")}</h2><p class="landing-gallery-lead">{t("gallery_lead")}</p>'
+        '<ul class="landing-gallery-strip">'
+        f'<li><figure><div class="landing-phone"><img src="{shot("leaderboard")}" alt="{t("gallery_rank_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'<figcaption>{t("gallery_rank_cap")}</figcaption></figure></li>'
+        f'<li><figure><div class="landing-phone"><img src="{shot("play")}" alt="{t("gallery_zone_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'<figcaption>{t("gallery_zone_cap")}</figcaption></figure></li>'
+        f'<li><figure><div class="landing-phone"><img src="{shot("zone")}" alt="{t("gallery_zone_result_alt")}" width="520" height="1130" loading="lazy"></div>'
+        f'<figcaption>{t("gallery_zone_result_cap")}</figcaption></figure></li>'
+        '</ul></div></section>')
     posts = ctx.posts_in(lang)
     if posts:
         entries = []

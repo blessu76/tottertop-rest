@@ -531,6 +531,31 @@ figcaption{margin-top:.5rem;font-size:.9rem;color:var(--muted)}
   width: var(--landing-play-phone-width, min(15.5rem, 65%));
 }
 
+.landing-gallery { background: var(--home-play, var(--surface)); }
+.landing-gallery .wrap { padding-block: clamp(3.4rem, 7vw, 6rem); }
+.landing-gallery h2 { max-width: 22ch; }
+.landing-gallery-lead {
+  max-width: 60ch;
+  margin-top: 1rem;
+  color: var(--home-muted, var(--text-2));
+}
+.landing-gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.1rem, 3vw, 2.2rem);
+  margin: clamp(1.8rem, 4vw, 2.6rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.landing-gallery-strip figure { margin: 0; }
+.landing-gallery-strip .landing-phone { width: 100%; }
+.landing-gallery-strip figcaption {
+  margin-top: .9rem;
+  text-align: center;
+  font-size: var(--home-small);
+  color: var(--home-muted, var(--text-2));
+}
+
 .landing-journal { background: var(--home-journal, var(--bg)); }
 .landing-journal-layout {
   display: grid;
@@ -599,6 +624,7 @@ figcaption{margin-top:.5rem;font-size:.9rem;color:var(--muted)}
   .landing-play-layout, .landing-journal-layout { grid-template-columns: minmax(0, 1fr); }
   .landing-play-copy, .landing-play-scene { grid-column: 1; grid-row: auto; }
   .landing-play-art { max-width: 33rem; margin-inline: auto; }
+  .landing-gallery-strip { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); }
 }
 @media (max-width: 440px) {
   .landing .bar { display: flex; flex-wrap: wrap; gap: .25rem .65rem; }
@@ -611,6 +637,8 @@ figcaption{margin-top:.5rem;font-size:.9rem;color:var(--muted)}
   .landing-journal li a { grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .7rem; }
   .landing-journal li a > span:first-of-type { grid-row: 2; grid-column: 1; }
   .landing-journal li a > span:last-child { grid-row: 1 / span 2; grid-column: 2; }
+  .landing-gallery-strip { gap: .7rem; }
+  .landing-gallery-strip figcaption { margin-top: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing-hero .btn.store:hover { transform: none; }
