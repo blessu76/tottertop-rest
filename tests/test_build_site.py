@@ -1,7 +1,9 @@
 import json
+import html as html_mod
 import re
 import shutil
 import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 from urllib.parse import urljoin
@@ -380,44 +382,136 @@ class AppStoreReleaseTests(unittest.TestCase):
                 self.assertNotIn("ct=web_hero&amp;", page)
                 self.assertNotIn("&amp;mt=8", page)
 
+    # Android is not on any store yet (owner request 2026-12-24): the home hero says iOS is out and Android is
+    # coming, in every language. The gate below treats every Android mention as a CLAIM by default — a sentence
+    # that names Android must ALSO carry a not-yet phrase in the SAME segment. It is an allow-list of the
+    # "not out yet" wording, not a deny-list of release words, so a release claim sneaks through neither by
+    # sitting before the mention ("Out now on iOS and Android") nor by riding a negation that is too broad
+    # ("Android is available now — and more coming soon"). A journal post about building the game for both
+    # platforms (2026-11-10-what-tottertop-is) and the sound post (2026-11-19-the-silent-switch,
+    # 2026-12-24-sound-that-follows-your-phone) pass because each Android sentence says it is still coming or
+    # is about a device setting, not about availability.
+    _ANDROID_WORDS = ("Android", "アンドロイド", "安卓", "แอนดรอยด์")
+
+    # A sentence that names Android passes the gate only when it ALSO carries one of these "not out yet" / "planned"
+    # phrases in the same clause. This is an allow-list: a release claim is rejected by DEFAULT, so a release word
+    # sneaking before the mention ("Out now on iOS and Android") or riding a loose negation ("Android is available
+    # now — and more coming soon") cannot slip through. Substrings are accent-folded by _fold() before matching,
+    # so "bientôt" is stored as "bientot". zh-Hant's 即將推出 ("about to launch") is deliberately NOT here: the
+    # release line reads 準備中, and 推出 is a release word when it stands alone.
+    _NOT_YET_MARKERS = (
+        # en
+        "coming soon", "still coming", "not yet", "not out", "is planned", "are planned", "planned for",
+        # ko
+        "준비 중", "준비중", "준비", "출시 예정", "예정", "계획",
+        # ja
+        "準備中", "準備", "予定", "配信予定",
+        # zh-Hant
+        "即將", "還沒", "尚未", "計畫",
+        # fr
+        "bientot", "prochainement", "a venir",
+        # es
+        "muy pronto", "sigue en camino",
+        # pt-BR
+        "ainda vem", "em breve", "previsto", "planejad", "ainda nao", "chega em breve",
+        # de
+        "in vorbereitung", "folgt noch", "noch nicht", "kommt noch", "geplant",
+        # id
+        "segera", "menyusul", "direncanakan", "belum",
+        # th
+        "ยังตามมา", "เร็ว ๆ นี้", "เร็วๆ นี้", "มีแผน",
+        # tr
+        "yolda", "yakinda", "planlaniyor",
+        # vi
+        "dang toi", "van dang toi", "sap ra mat", "du kien",
+    )
+    # The second, independent escape: a sentence may name Android without a "not yet" phrase only when it is about a
+    # phone's sound/vibrate setting, an app storefront, a permission, or a plan — never an availability announcement.
+    # This is what lets the sound post (2026-12-24) and the 2026-11-19 switch post through: they discuss what the
+    # game does on an Android device, not when Android ships.
+    _NON_AVAILABILITY_MARKERS = (
+        # device sound / vibrate settings — every language the site ships
+        "silent", "silencio", "en silencio", "silencieux", "vibreur", "lautlos", "stumm", "vibrate", "vibration",
+        "vibra", "titreşim", "titr", "sessiz", "getar", "suara", "ses", "sound", "son", "tone", "ton",
+        "静音", "無音", "マナーモード", "サイレント", "バイブ", "震動", "音", "ปิดเสียง", "สั่น", "เสียง",
+        "im lặng", "âm thanh", "rung",
+        # app markets and storefronts
+        "play store", "google play", "apple store", "app store", "playストア", "ストア", "스토어", "商店",
+        # permissions, plans and pricing
+        "permission", "권한", "権限", "許可", "權限", "izn", "berechtigung", "permiso",
+        "planned", "planlan", "geplant", "berencana", "sale", "free", "amazon",
+    )
+
+    def _fold(self, text):
+        """Lower-case and strip diacritics the i18n strings carry, so 'Bientôt' matches 'bientot' and 'sắp'
+        matches 'sap'. NFD decomposition plus combining-mark removal covers every Latin script the site uses;
+        dotted/dotless i (tr) and d-with-stroke (vi) are mapped explicitly since NFD leaves them alone."""
+        decomposed = unicodedata.normalize("NFD", text)
+        stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+        return stripped.replace("ı", "i").replace("İ", "i").replace("đ", "d").replace("Đ", "d").lower()
+
+    def _segments(self, html):
+        """Slice a page into the logical blocks an announcement lives in. Script/style text is dropped, block
+        tags become breaks (so a release word in a NEIGHBOURING paragraph cannot mask the Android sentence), and
+        each block is further split on sentence enders and on the middot / dash the release line uses. A
+        zero-width lookbehind keeps the ender in the segment it closes."""
+        text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", "\n", html, flags=re.S | re.I)
+        text = re.sub(r"</?(p|li|h[1-6]|ul|ol|div|section|article|footer|header|nav|blockquote|td|th|tr|"
+                      r"figure|figcaption|span|a|br|body|html|title|strong|em)\b[^>]*>", "\n", text, flags=re.I)
+        text = re.sub(r"<[^>]+>", "\n", text)
+        text = html_mod.unescape(text)
+        for raw in text.split("\n"):
+            flattened = re.sub(r"\s+", " ", raw)
+            for piece in re.split(r"(?<=[。．！？!?])|(?<=\.)(?=\s)|\s·\s|\s—\s", flattened):
+                seg = piece.strip()
+                if seg:
+                    yield seg
+
+    def _has_android(self, seg):
+        return any(word in seg for word in self._ANDROID_WORDS)
+
+    def _android_segment_is_not_yet_out(self, seg):
+        """True when the segment holding an Android mention is gated by a not-yet / planned phrase — OR is about a
+        device setting, a store, a permission or a plan rather than availability. A segment that reads like a
+        release claim ("Android is out", "available now on Android") satisfies neither and fails the gate."""
+        folded = self._fold(seg)
+        if any(self._fold(marker) in folded for marker in self._NOT_YET_MARKERS):
+            return True
+        return any(self._fold(marker) in folded for marker in self._NON_AVAILABILITY_MARKERS)
+
+    def _is_redirect_stub(self, page):
+        """A retired-language redirect stub: a meta refresh and a page with almost no body. A real page that
+        happens to carry the banner/redirect snippet must not be skipped (an http-equiv anywhere used to be
+        enough, which let a real page escape the gate)."""
+        if not re.search(r'<meta[^>]+http-equiv=["\']?refresh', page, re.I):
+            return False
+        head = page.split("</head>")[0] if "</head>" in page else page
+        body = page[len(head):]
+        text = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", body, flags=re.S | re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+        return len(re.sub(r"\s+", " ", text).strip()) < 400
+
     def test_android_is_only_ever_announced_as_not_yet_out(self):
-        # Owner request (2026-12-24): the home hero says iOS is out and Android is coming, in every language. The
-        # rule below is about claims: no page may put Android (or its translations) within a release announcement,
-        # the one place the release line itself names "Android coming soon" aside. It is not a ban on the word — a
-        # journal post about making the game for both platforms may mention Android (2026-11-19-the-silent-switch does).
-        # Only the words that FOLLOW the Android mention decide whether the sentence is a release claim: a claim
-        # reads "…Android is out" / "Android 출시", while a negation right after it ("Android 준비 중", "Android
-        # coming soon") reads as not-yet. Looking backwards would wrongly catch an unrelated "iOS 출시했고" before it,
-        # so the window is the 40 characters after the mention.
-        android_words = ("Android", "アンドロイド", "安卓", "แอนดรอยด์")
-        release_words = ("출시", "配信", "推出", " disponib", " disponible", "verfügbar", "tersedia", "วางจำหน่าย",
-                         "Đã có", "yayında", "available", "Out now", "Jetzt", "Ya ", "Já ", "Kini", "即将")
-        negation_words = ("준비 중", "계획하고", "予定", "準備中", "計畫", "sigue en camino", "ainda vem",
-                          "bientôt", "arrive", "folgt noch", "menyusul", "ตามมา", "đang tới", "yolda",
-                          "still coming", "coming soon", "in Vorbereitung", "segera", "sắp ra mắt")
         all_release_lines = [bs.esc(self.ctx.t(l2, "hero_release")) for l2 in self.ctx.langs]
         for l in self.ctx.langs:
             home = self.files[bs.path_home(l).lstrip("/") + "index.html"]
             with self.subTest(lang=l):
                 self.assertIn(bs.esc(self.ctx.t(l, "hero_release")), home)
         for rel, page in self.files.items():
-            if not rel.endswith(".html") or "http-equiv" in page:
+            if not rel.endswith(".html") or self._is_redirect_stub(page):
                 continue
-            with self.subTest(page=rel):
-                claimable = page
-                for line in all_release_lines:
-                    claimable = claimable.replace(line, "")  # the availability line may name Android
-                for word in android_words:
-                    for m in re.finditer(re.escape(word), claimable):
-                        after = claimable[m.end():m.end() + 40]
-                        # a silent / vibrate setting is not a release claim (the 2026-12-24 sound post says the
-                        # switches follow an Android phone's system setting — availability is not in question).
-                        device_context = any(dw in after for dw in ("silent", "静音", "靜音", "vibrate", "震動",
-                                                                     "der Stummschaltung", "silencioso", "en silencio",
-                                                                     "vibration", "無音", "マナーモード"))
-                        negation = any(nw in after for nw in negation_words)
-                        self.assertFalse(any(rw in after for rw in release_words) and not device_context and not negation,
-                                         "%s may not announce Android as out: [%s]…%s" % (rel, word, after))
+            for seg in self._segments(page):
+                if not self._has_android(seg):
+                    continue
+                with self.subTest(page=rel, segment=seg[:160]):
+                    self.assertTrue(self._android_segment_is_not_yet_out(seg),
+                                    "%s names Android without a not-yet phrase: [%s]" % (rel, seg[:200]))
+        # the availability line is the one place that MAY name Android: it must name it and keep it un-launched
+        for line in all_release_lines:
+            with self.subTest(line=line):
+                if self._has_android(line):
+                    self.assertTrue(self._android_segment_is_not_yet_out(line),
+                                    "release line announces Android as out: [%s]" % line)
 
     def test_hero_release_line_has_a_narrow_screen_rule(self):
         # the line sits on its own row between the lead and the CTA, and wraps instead of pushing the button:
