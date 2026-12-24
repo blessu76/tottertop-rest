@@ -1,32 +1,31 @@
 ---
 title: Gizlilik Politikası
-description: tottertop.ipe.rest sitesinin bilgileri nasıl işlediği ve geliştirilmekte olan Tottertop uygulamasına ilişkin gizlilik planı.
+description: tottertop.ipe.rest sitesinin bilgileri nasıl işlediği ve çevrimiçi liderlik tabloları dâhil Tottertop uygulamasına ilişkin gizlilik planı.
 translation_of: en
 ---
-Yürürlük tarihi: **{{EFFECTIVE}}**. Bu politika, {{DOMAIN}} web sitesini (“Site”) ve yayımlandıktan sonra {{GAME}} mobil uygulamasını (“Uygulama”) kapsar. İşletmeci, bireysel geliştirici **{{OPERATOR}}**’dır (“biz”). İletişim: {{EMAIL}}.
+Sürüm **v1.4**, yürürlük **2026-12-28**. Bu politika, {{DOMAIN}} web sitesini (“Site”) ve yayımlanmış {{GAME}} mobil uygulamasını (“Uygulama”) kapsar. İşletmeci, bireysel geliştirici **{{OPERATOR}}**’dır (“biz”). İletişim: {{EMAIL}}.
 
-Kısaca, Sitede hesap, kayıt, yorum ve reklam bulunmaz. Sizden kişisel bilgi istemeyiz. Uygulama ücretsizdir ve reklam içermez.
+Kısaca: Sitede hesap, kayıt, yorum ve reklam yoktur ve senden kişisel bilgi istemeyiz. Uygulama ücretsizdir ve reklam içermez. **Uygulama, çevrimiçi liderlik tablosu verilerini yalnızca sen katılmayı seçtiğinde gönderir ve sorgular, takma adlarla sonuçları gösterir; katılmadan da oynayabilirsin.** 2. bölüme bak.
 
 ## 1. Site
 
-- **Bize gönderdiğiniz bilgiler.** Bize e-posta gönderirseniz e-posta adresinizi ve mesajınızı alır, bunları yalnızca yanıt vermek için kullanırız.
-- **Barındırma günlükleri.** Site, GitHub Pages üzerinde barındırılır. Barındırma sağlayıcısı, sayfaları sunmak için IP adresiniz gibi teknik istek verilerini işleyebilir. Bu verileri almayız veya kullanmayız.
-- **Tarayıcı depolaması.** Site, açık veya koyu tema ile seçtiğiniz dil olmak üzere iki küçük tercihi tarayıcınızın yerel depolama alanına kaydeder. Bu tercihler cihazınızda kalır ve bize hiçbir zaman gönderilmez.
-- **Bağlantılar.** Site, ipe.rest ve diğer sitelere bağlantı verir. Her sitenin gizlilik uygulamaları kendisine aittir.
+- **Bize gönderdiğin bilgiler.** Bize e-posta yazarsan adresini ve mesajını alırız ve yalnızca yanıtlamak için kullanırız.
+- **Barındırma günlükleri.** Site GitHub Pages üzerinde barındırılır. Sağlayıcı, sayfaları sunmak için IP adresin gibi teknik istek verilerini işleyebilir. Biz bunları almayız veya kullanmayız.
+- **Tarayıcı depolaması.** Site, açık veya koyu tema ile seçtiğin dil olmak üzere iki küçük ayarı tarayıcının yerel depolamasında saklar. Bunlar cihazında kalır ve bize hiç gönderilmez.
+- **Bağlantılar.** Site, ipe.rest ve başka sitelere bağlantı verir. Onların gizlilik uygulamaları kendilerine aittir.
 
-## 2. Uygulama (geliştirme aşamasında)
+## 2. Uygulama
 
-Uygulama henüz yayımlanmadığından bu bölüm geliştirme planını açıklar, yayımlanmış bir ürünü anlatmaz. Bu bölümü yayımdan önce güncelleyeceğiz ve uygulama mağazalarındaki gizlilik bilgileri bu metinle uyumlu olacaktır.
-
-- **Oyun verileri.** Ayarlarınız ve en yüksek puanınız gibi ilerleme bilgileriniz cihazınızda saklanır. Hesap açmanız gerekmez.
-- **iCloud eşzamanlaması.** Aynı Apple Kimliğiyle giriş yapılmış cihazlar arasında paylaşılan ilerleme, kendi iCloud hesabınızda saklanır ve sunucularımıza gönderilmez.
-- **Analiz.** Uygulamanın analiz veya çökme raporlaması kullanıp kullanmayacağına henüz karar vermedik. Kullanırsa yayımdan önce hangi verilerin toplandığını bu bölümde belirteceğiz.
-- **Veri saklama ve haklarınız.** [법무 확인 필요: Veri saklama ve bölgelere göre haklarla ilgili ifadeler (GDPR, CCPA, Kore PIPA) mağazaya gönderimden önce teyit edilmelidir.]
+- **Oyun verileri.** En yüksek puanın gibi ayarlar ve ilerleme cihazında saklanır. Hesap zorunlu değildir.
+- **iCloud eşitlemesi.** Aynı Apple ID ile oturum açılan cihazlar arasında paylaşılan ilerleme kendi iCloud’unda saklanır ve sunucularımıza gönderilmez.
+- **Çevrimiçi liderlik tabloları (isteğe bağlı).** Bu, 1.3.0’dan itibaren çevrimiçi liderlik tablosu olan Uygulama sürümleri için geçerlidir. Hem yeni hem güncellenmiş kurulumlar, ilk açılışta ana ekranda katılma daveti gösterir. **Yalnızca “Katıl” seçeneğini seçtikten sonra** Uygulama, bu kuruluma özel rastgele bir oyuncu kimliğiyle sıralamalarını sorgular ve kayıt gönderir. **“Katılma” seçeneğini seçersen Uygulama liderlik tablosu verilerini sorgulamaz veya göndermez ve oyunun diğer bölümlerini yine de kullanabilirsin.** Katıldıktan sonra Uygulama oyuncu kimliğini, takma adını, oyun modunu, puanını veya kat sayısını, platformu ve uygulama sürümünü gönderir ve takma adınla sonuçlarını liderlik tablolarında herkese açık gösterebilir. Ayarlar’da **“Çevrimiçi liderlik tablosuna katıl”** seçeneğini istediğin zaman kapatarak sonraki sorgu ve gönderimleri hemen durdurabilirsin; kapatırken sunucu kayıtlarını silmeyi de ayrıca seçebilirsin. Günlük ve haftalık geçişler önceki sonuçları otomatik silmez; bu yüzden kayıtlar sen silene ya da biz liderlik tablosu hizmetini bitirene kadar kalabilir. Kaldırmadan önce ayarı kapat ve çevrimiçiyken sunucu kayıtlarını silmeyi seç; yapamıyorsan {{EMAIL}} adresine yaz. Liderlik tablosu veritabanı IP adresi saklamaz; hizmet sağlayıcı (Cloudflare) teslimat ve güvenlik için IP adresi gibi bağlantı verilerini işleyebilir.
+- **Analitik.** Uygulamanın analitik veya çökme raporu kullanıp kullanmayacağına karar vermedik. Kullanırsa bu bölüm, yayımdan önce nelerin toplandığını listeler.
+- **Saklama ve hakların.** [법무 확인 필요: veri saklama ifadesi ve bölgeye göre haklar (GDPR, CCPA, Kore PIPA) mağazaya gönderimden önce doğrulanmalı.]
 
 ## 3. Yaş Sınırı
 
-Site ve Uygulama 16 yaşından küçüklere yönelik değildir. 16 yaşından küçük olduğunu bildiğimiz kişilerden kişisel bilgi toplamayız. Siteyi ve Uygulamayı yalnızca 16 yaş ve üzeri kullanıcılar kullanabilir. [법무 확인 필요: 16 yaşından küçük kullanıcılara ilişkin uygulama ve yaş derecelendirmesi yayımdan önce teyit edilmelidir.]
+Site ve Uygulama 16 yaşından küçüklere yönelik değildir ve 16 yaşından küçüklerin kişisel bilgilerini bilerek toplamayız. Siteyi ve Uygulamayı yalnızca 16 yaş ve üzeri kullanıcılar kullanabilir. [법무 확인 필요: 16 yaş altının ele alınışı ve yaş derecelendirmesi yayımdan önce doğrulanmalı.]
 
 ## 4. Değişiklikler
 
-Bu politika değişirse yeni metin ve yürürlük tarihi bu sayfada yayımlanacaktır.
+Sürüm v1.4, 2026-12-21’de duyurulur ve 2026-12-28’de yürürlüğe girer. Bu politika değişirse yeni metin ve yürürlük tarihi bu sayfada yayımlanır.
