@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [What the Stats screen gathers](https://tottertop.ipe.rest/journal/2026-12-26-what-the-stats-screen-gathers/): Stats brings your best height, streak, four-week calendar and achievements into one place, so nothing you have climbed is lost.
 - [Four ways to climb](https://tottertop.ipe.rest/journal/2026-12-25-four-ways-to-climb/): The home screen offers Free Play, Today's tower, This week's tower and Time Attack. Each one holds the block order still for a different stretch.
 - [Sound that follows your phone](https://tottertop.ipe.rest/journal/2026-12-24-sound-that-follows-your-phone/): Tottertop has a sound and a haptics switch of its own, and both also follow your iPhone or Android device: silent means silent.
 - [Badges you never lose](https://tottertop.ipe.rest/journal/2026-12-23-badges-you-never-lose/): Tottertop has twelve badges. Because each one looks at your best or your total, once earned it stays earned.

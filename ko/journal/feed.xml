@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ko/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>기우뚱탑(Tottertop) 개발 노트 — 게임이 무엇인지, 왜 만드는지.</description>
 <language>ko</language>
-<lastBuildDate>Fri, 25 Dec 2026 17:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 14:47:00 +0900</lastBuildDate>
+<item><title>기록 화면이 모아 두는 것</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-26-what-the-stats-screen-gathers/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-26-what-the-stats-screen-gathers/</guid><pubDate>Sat, 26 Dec 2026 14:47:00 +0900</pubDate><description>최고 기록, 연속 일수, 4주 달력, 배지 12개를 한 화면에서 봅니다.</description></item>
 <item><title>네 가지 오르는 방법</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-25-four-ways-to-climb/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-25-four-ways-to-climb/</guid><pubDate>Fri, 25 Dec 2026 17:00:00 +0900</pubDate><description>자유, 오늘의 탑, 이번 주의 탑, 60초 타임 어택을 나란히 봅니다.</description></item>
 <item><title>휴대폰을 따르는 소리</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-24-sound-that-follows-your-phone/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-24-sound-that-follows-your-phone/</guid><pubDate>Thu, 24 Dec 2026 15:44:00 +0900</pubDate><description>설정에 스위치 두 개, 휴대폰이 무음이면 게임도 조용합니다.</description></item>
 <item><title>잃지 않는 배지</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-23-badges-you-never-lose/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-23-badges-you-never-lose/</guid><pubDate>Wed, 23 Dec 2026 17:13:00 +0900</pubDate><description>기록 화면의 도전 과제에서 얻은 배지와 아직 남은 배지를 볼 수 있습니다.</description></item>
