@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ko/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>기우뚱탑(Tottertop) 개발 노트 — 게임이 무엇인지, 왜 만드는지.</description>
 <language>ko</language>
-<lastBuildDate>Sun, 27 Dec 2026 16:33:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 12:19:00 +0900</lastBuildDate>
+<item><title>오를수록 크게 흔들리는 크레인</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-28-the-crane-swings-higher/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-28-the-crane-swings-higher/</guid><pubDate>Mon, 28 Dec 2026 12:19:00 +0900</pubDate><description>낮은 층은 잔잔하고, 층이 늘수록 흔들림이 커져 탑의 윗부분이 어려운 부분이 됩니다.</description></item>
 <item><title>기기 어두운 모드와 밤하늘</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-27-device-dark-mode-and-the-night-sky/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-27-device-dark-mode-and-the-night-sky/</guid><pubDate>Sun, 27 Dec 2026 16:33:00 +0900</pubDate><description>한 설정은 휴대폰의 어두운 모드를 따르고, 나머지 둘은 하늘을 낮이나 밤으로 고정합니다.</description></item>
 <item><title>기록 화면이 모아 두는 것</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-26-what-the-stats-screen-gathers/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-26-what-the-stats-screen-gathers/</guid><pubDate>Sat, 26 Dec 2026 14:47:00 +0900</pubDate><description>최고 기록, 연속 일수, 4주 달력, 배지 12개를 한 화면에서 봅니다.</description></item>
 <item><title>네 가지 오르는 방법</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-25-four-ways-to-climb/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-25-four-ways-to-climb/</guid><pubDate>Fri, 25 Dec 2026 17:00:00 +0900</pubDate><description>자유, 오늘의 탑, 이번 주의 탑, 60초 타임 어택을 나란히 봅니다.</description></item>
