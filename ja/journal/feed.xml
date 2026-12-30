@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ja/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Tottertop の開発ノート — ゲームの内容と、作る理由。</description>
 <language>ja</language>
-<lastBuildDate>Tue, 29 Dec 2026 15:51:00 +0900</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 16:37:00 +0900</lastBuildDate>
+<item><title>ベストの高さが開くもの</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-30-what-your-best-height-opens/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-30-what-your-best-height-opens/</guid><pubDate>Wed, 30 Dec 2026 16:37:00 +0900</pubDate><description>6階・12階・20階・30階・45階。ベストの記録が称号を決め、結果画面が次に狙う称号を教えてくれます。</description></item>
 <item><title>ラウンドの終わり方</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-29-how-a-round-ends/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-29-how-a-round-ends/</guid><pubDate>Tue, 29 Dec 2026 15:51:00 +0900</pubDate><description>ミスと倒壊がラウンドを終わらせます。どちらも短くやわらかな倒れ方で見せ、そのあと結果が出ます。</description></item>
 <item><title>登るほど大きく揺れるクレーン</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-28-the-crane-swings-higher/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-28-the-crane-swings-higher/</guid><pubDate>Mon, 28 Dec 2026 12:19:00 +0900</pubDate><description>低い階は穏やか。階が増えるほど揺れが広がり、タワーの上のほうが難しい部分になります。</description></item>
 <item><title>端末のダークモードと夜空</title><link>https://tottertop.ipe.rest/ja/journal/2026-12-27-device-dark-mode-and-the-night-sky/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ja/journal/2026-12-27-device-dark-mode-and-the-night-sky/</guid><pubDate>Sun, 27 Dec 2026 16:33:00 +0900</pubDate><description>ひとつはスマホのダークモードに従い、残りふたつは空を昼か夜に固定します。</description></item>

@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [What your best height opens up](https://tottertop.ipe.rest/journal/2026-12-30-what-your-best-height-opens/): Your best height in Tottertop decides your title. Reaching 6, 12, 20, 30 and 45 floors raises it, and a new block colour opens at each step.
 - [How a round ends](https://tottertop.ipe.rest/journal/2026-12-29-how-a-round-ends/): A round of Tottertop ends in one of two ways: a block lands beside the tower, or the tower leans too far and topples.
 - [The crane swings wider as you climb](https://tottertop.ipe.rest/journal/2026-12-28-the-crane-swings-higher/): The higher your tower grows, the wider and faster the crane swings. The climb is meant to get demanding, one floor at a time.
 - [Device dark mode and the night sky](https://tottertop.ipe.rest/journal/2026-12-27-device-dark-mode-and-the-night-sky/): The Display setting offers Device, Day and Night. Left on Device, Tottertop's sky follows your phone between a bright day and a dark night.
