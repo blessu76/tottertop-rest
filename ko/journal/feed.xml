@@ -6,7 +6,8 @@
 <atom:link href="https://tottertop.ipe.rest/ko/journal/feed.xml" rel="self" type="application/rss+xml"/>
 <description>기우뚱탑(Tottertop) 개발 노트 — 게임이 무엇인지, 왜 만드는지.</description>
 <language>ko</language>
-<lastBuildDate>Wed, 30 Dec 2026 16:37:00 +0900</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 12:09:00 +0900</lastBuildDate>
+<item><title>홈 카드에 뜬 순위는 언제부터 센 걸까요?</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-31-which-rank-is-on-the-home-card/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-31-which-rank-is-on-the-home-card/</guid><pubDate>Thu, 31 Dec 2026 12:09:00 +0900</pubDate><description>자유 플레이 한 판, 타임 어택 1분. 홈으로 돌아오면 순위 앞에 적힌 기간을 읽어 보세요.</description></item>
 <item><title>최고 높이가 열어 주는 것</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-30-what-your-best-height-opens/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-30-what-your-best-height-opens/</guid><pubDate>Wed, 30 Dec 2026 16:37:00 +0900</pubDate><description>6층, 12층, 20층, 30층, 45층. 최고 기록이 칭호를 정하고, 결과 화면은 다음에 노릴 칭호를 알려 줍니다.</description></item>
 <item><title>한 판이 끝나는 방식</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-29-how-a-round-ends/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-29-how-a-round-ends/</guid><pubDate>Tue, 29 Dec 2026 15:51:00 +0900</pubDate><description>빗나감과 무너짐이 한 판을 끝냅니다. 둘 다 짧고 부드러운 낙하로 보여 준 뒤 결과가 나옵니다.</description></item>
 <item><title>오를수록 크게 흔들리는 크레인</title><link>https://tottertop.ipe.rest/ko/journal/2026-12-28-the-crane-swings-higher/</link><guid isPermaLink="true">https://tottertop.ipe.rest/ko/journal/2026-12-28-the-crane-swings-higher/</guid><pubDate>Mon, 28 Dec 2026 12:19:00 +0900</pubDate><description>낮은 층은 잔잔하고, 층이 늘수록 흔들림이 커져 탑의 윗부분이 어려운 부분이 됩니다.</description></item>
