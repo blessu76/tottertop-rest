@@ -23,6 +23,7 @@ Tottertop is a single-player mobile game by ipe() (https://ipe.rest/). It is OUT
 
 RSS: https://tottertop.ipe.rest/journal/feed.xml
 
+- [Three in a row, but on which floor?](https://tottertop.ipe.rest/journal/2027-01-01-three-in-a-row-by-which-floor/): In Tottertop’s Tilt-Free Zone, finishing a streak on floor six earns three stars in stage 2 and two in stage 6. One floor makes the difference.
 - [Which rank is on the home card?](https://tottertop.ipe.rest/journal/2026-12-31-which-rank-is-on-the-home-card/): Tottertop shows a weekly rank for Free play and an all-time rank for Time Attack. Here’s how to check both for today.
 - [What your best height opens up](https://tottertop.ipe.rest/journal/2026-12-30-what-your-best-height-opens/): Your best height in Tottertop decides your title. Reaching 6, 12, 20, 30 and 45 floors raises it, and a new block colour opens at each step.
 - [How a round ends](https://tottertop.ipe.rest/journal/2026-12-29-how-a-round-ends/): A round of Tottertop ends in one of two ways: a block lands beside the tower, or the tower leans too far and topples.
